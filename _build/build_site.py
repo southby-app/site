@@ -574,7 +574,7 @@ interchange_body = app_page(
         ("route", "Works with Concourse", "At stations with National Rail trains, open Concourse for the departures."),
         ("honest", "Honest information", "Shown exactly as TfL publishes it. Where TfL hasn't recorded something, Interchange doesn't guess."),
     ],
-    "Interchange will have no account, no ads and no tracking. The stations and stops near you are worked out on your iPhone, so your location never leaves it.",
+    "Interchange will have no account, no ads and no tracking. The stations and stops near you are worked out on your iPhone or iPad, so your location never leaves it.",
     "<strong>Coming soon.</strong> Interchange is being built now. Email <a href=\"mailto:support@southby.app?subject=Interchange\">support@southby.app</a> if you'd like to hear when it's ready to try. "
     "Interchange is an independent app and isn't affiliated with Transport for London.",
     extra=audience_html("Made for getting around London.", [
