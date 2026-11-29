@@ -300,7 +300,7 @@ def app_page(app, name, tagline, lead_heading, lead, features, private_text, cal
 home_body = f"""  <main>
     <div class="wrap hero">
       <h1>Apps that feel at home<br class="wide"> on your iPhone.</h1>
-      <p>Simple, private, Apple-native apps for iPhone, made by one person in Swindon.</p>
+      <p>Simple, private, Apple-native apps for iPhone and iPad, made by one person in Swindon.</p>
     </div>
 
     <section class="alt" id="apps">
@@ -322,7 +322,7 @@ home_body = f"""  <main>
     <section>
       <div class="wrap">
         <div class="features">
-{feature("phone", "Apple-native", "Designed to look and behave like it belongs on your iPhone, built with Apple's own controls, in light and dark mode.")}
+{feature("phone", "Apple-native", "Designed to look and behave like it belongs on your iPhone and iPad, built with Apple's own controls, in light and dark mode.")}
 {feature("lock", "Private by design", "No accounts, no ads, no tracking. Your data stays on your device.")}
 {feature("mail", "A real person", "southby.app is a small, independent studio. Email support and you'll hear back from me, the person who built the app.")}
         </div>
@@ -331,7 +331,7 @@ home_body = f"""  <main>
     </section>
   </main>"""
 page("index.html", "southby.app — Apple-native apps, made in Swindon",
-     "Simple, private, Apple-native apps for iPhone, made by one person in Swindon.", home_body)
+     "Simple, private, Apple-native apps for iPhone and iPad, made by one person in Swindon.", home_body)
 
 # ---------------------------------------------------------------- Afon (agreed release 1)
 afon_body = app_page(
@@ -431,7 +431,7 @@ concourse_body = app_page(
     shots=["Trains", "Departures", "Your train", "Station information"]
 )
 page("concourse/index.html", "Concourse — Live UK train times",
-     "Concourse shows live UK train times for every National Rail station, beautifully simple. For iPhone.",
+     "Concourse shows live UK train times for every National Rail station, beautifully simple. For iPhone and iPad.",
      concourse_body, "Concourse is not affiliated with National Rail or any train operator. ", app="concourse")
 
 # ---------------------------------------------------------------- Settee (agreed release 1)
@@ -439,7 +439,7 @@ settee_body = app_page(
     "settee", "Settee",
     "A beautiful remote for Kodi.",
     "The remote Kodi deserves.",
-    "Everything you need to run Kodi from the sofa, designed for iPhone.",
+    "Everything you need to run Kodi from the sofa, designed for iPhone and iPad.",
     [
         ("finds", "Finds Kodi for you", "Settee spots Kodi on your home network automatically. No IP addresses to type, nothing extra to install."),
         ("touch", "Touch remote", "Swipe and tap, or switch to an Apple-style direction pad, with play, pause, seek and volume always to hand."),
@@ -449,6 +449,10 @@ settee_body = app_page(
         ("resume", "Pick up where you left off", "Continue Watching and Up Next, with Resume or Start Over on anything you've started."),
         ("watched", "Watched and unwatched", "Mark things watched, even if you saw them somewhere else."),
         ("tidy", "Keep the library tidy", "Update or clean Kodi's library from your phone, with a quiet note when it's done."),
+        ("sleep", "Sleep timer", "Kodi stops by itself after a set time or at the end of what's on. It's Kodi's own timer, so it works with your phone locked."),
+        ("queue", "Up Next", "Queue films and episodes to play straight after what's on, and see what's coming."),
+        ("lockscreen", "On your Lock Screen", "What's playing, how long is left, and play and pause, on the Lock Screen and in the Dynamic Island."),
+        ("tablet", "Made for iPad", "On iPad, the remote sits beside your library, so you never leave it to pause or turn it up."),
     ],
     "Settee talks only to Kodi on your own network. Nothing is sent to me, and there's no account, no ads and no tracking.",
     "Settee is an independent app and isn't affiliated with or endorsed by the Kodi project or the XBMC Foundation. "
@@ -461,15 +465,16 @@ settee_body = app_page(
         "Kodi on Apple TV or a media PC", "Home cinema setups", "Families sharing one library",
         "Anyone who's lost the remote down the sofa"]) + roadmap_html(
         ["Automatic Kodi discovery", "Touch remote and direction pad", "Keyboard input", "Now playing with artwork",
-         "Films, TV and music, with search", "Continue Watching and Up Next", "Resume or Start Over", "Library update and clean"],
-        ["Wake your Kodi box from your phone", "Volume with your iPhone's buttons", "Sleep timer", "Play queue"],
-        ["Live Activities and the Dynamic Island", "Control Centre and Home Screen widgets", "Siri and Shortcuts", "Apple Watch remote"],
+         "Films, TV and music, with search", "Continue Watching and Up Next", "Resume or Start Over", "Library update and clean",
+         "Volume with your phone's buttons", "Sleep timer", "A queue of what's next", "Lock Screen and Dynamic Island", "iPad"],
+        ["Wake your Kodi box from your phone"],
+        ["Control Centre and Home Screen widgets", "Siri and Shortcuts", "Apple Watch remote"],
         now_title="1.0 · at launch",
         lead="Settee 1.0 covers everything you do from the sofa. Here's where it goes next."),
     shots=["Remote", "Now Playing", "Library", "Continue Watching"]
 )
 page("settee/index.html", "Settee — A beautiful remote for Kodi",
-     "Settee is a beautiful, Apple-native remote for Kodi on iPhone.",
+     "Settee is a beautiful, Apple-native remote for Kodi on iPhone and iPad.",
      settee_body, "Kodi® is a registered trademark of the XBMC Foundation. Settee is not affiliated with or endorsed by the Kodi project. ",
      app="settee")
 
@@ -517,7 +522,7 @@ lineside_body = app_page(
     shots=["Today", "Train detail", "Spots", "Coming Up"]
 )
 page("lineside/index.html", "Lineside — Railtours and railway specials, live",
-     "Lineside shows railtours, light engines, test trains and freight specials running today, live, with the nearest station on each route. For iPhone.",
+     "Lineside shows railtours, light engines, test trains and freight specials running today, live, with the nearest station on each route. For iPhone and iPad.",
      lineside_body, "Contains information of Network Rail Infrastructure Limited licensed under the Open Government Licence v3.0, through the Rail Data Marketplace. Track shapes © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors. Lineside is not affiliated with Network Rail or any train or charter operator. ",
      app="lineside")
 
@@ -737,10 +742,10 @@ privacy_body = """  <main class="wrap">
       <h2>This policy covers</h2>
       <ul>
         <li>Afon for iPhone and iPad</li>
-        <li>Concourse for iPhone</li>
-        <li>Settee for iPhone</li>
-        <li>Lineside for iPhone</li>
-        <li>Glovebox for iPhone</li>
+        <li>Concourse for iPhone and iPad</li>
+        <li>Settee for iPhone and iPad</li>
+        <li>Lineside for iPhone and iPad</li>
+        <li>Glovebox for iPhone and iPad</li>
         <li>Any other app published by southby.app that links to this policy</li>
         <li>This website, southby.app</li>
       </ul>
