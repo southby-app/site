@@ -322,7 +322,7 @@ home_body = f"""  <main>
     <section>
       <div class="wrap">
         <div class="features">
-{feature("phone", "Apple-native", "Designed to look and behave like it belongs on your iPhone and iPad, built with Apple's own controls, in light and dark mode.")}
+{feature("phone", "Apple-native", "Designed to look and behave like it belongs on your iPhone and iPad, built with Apple's own controls. Dark by default, or Light, or matching your device: your choice in Settings.")}
 {feature("lock", "Private by design", "No accounts, no ads, no tracking. Your data stays on your device.")}
 {feature("mail", "A real person", "southby.app is a small, independent studio. Email support and you'll hear back from me, the person who built the app.")}
         </div>
@@ -397,8 +397,8 @@ concourse_body = app_page(
         ("stops", "Every stop, explained", "Live times, platforms, where the train is now, whether it's catching up, and where it divides."),
         ("info", "Station information", "Facilities, step-free access and help points for every station, one tap away."),
         ("track", "Track your train", "Follow your train on the Lock Screen and in the Dynamic Island, with an alert if the platform changes or it's cancelled."),
-        ("bell", "Follow someone's train", "Choose a train today or later this week, perhaps one family are catching, and get a notification for its platform, delays, and when it leaves and arrives."),
-        ("stop", "Meet someone off a train", "Notifications for its platform where you're waiting, any delay, and when it gets in."),
+        ("bell", "Follow someone's train", "Choose a train today or later this week, perhaps one family are catching, and get a notification for its platform, delays, and when it leaves and arrives. It goes on your Lock Screen by itself 30 minutes before it leaves."),
+        ("stop", "Meet someone off a train", "Notifications for its platform where you're waiting, any delay, and when it gets in, with the train on your Lock Screen before it arrives."),
         ("mail", "Share your train", "Send a link that opens Concourse ready to follow your train, so family don't have to find it."),
         ("repay", "Delay Repay, made easy", "When your train is late enough to claim, Concourse says so. With Concourse+, it shows what you can claim and has your journey details ready for the form."),
         ("earlier", "Earlier trains", "Trains from the last hour too, so you can check whether someone's train left on time."),
@@ -417,7 +417,7 @@ concourse_body = app_page(
         ["Live departures and arrivals", "Your nearest station, live", "Where are you going?", "Saved stations and two saved journeys",
          "Every stop, with dividing trains", "Station information", "Earlier trains", "Search",
          "Track your train on the Lock Screen", "A Delay Repay hint when your train is late enough to claim",
-         "Follow a train today or later this week", "Meet someone off a train", "Share your train with family",
+         "Follow a train today or later this week", "Followed trains on your Lock Screen", "Meet someone off a train", "Share your train with family",
          "Severe disruption in red, from National Rail's own severity",
          ("Help claiming Delay Repay", "Concourse+"), ("Follow several trains at once", "Concourse+")],
         ["Home Screen widgets and Siri", "Each operator's service status at a glance",
@@ -465,12 +465,12 @@ settee_body = app_page(
         "Kodi on Apple TV or a media PC", "Home cinema setups", "Families sharing one library",
         "Anyone who's lost the remote down the sofa"]) + roadmap_html(
         ["Automatic Kodi discovery", "Touch remote and direction pad", "Keyboard input", "Now playing with artwork",
-         "Films, TV and music, with search", "Continue Watching and Up Next", "Resume or Start Over", "Library update and clean",
-         "Volume with your phone's buttons", "Sleep timer", "A queue of what's next", "Lock Screen and Dynamic Island", "iPad"],
+         ("Films, TV and music, with search", "Settee+"), ("Continue Watching and Up Next", "Settee+"), ("Resume or Start Over", "Settee+"), ("Library update and clean", "Settee+"),
+         "Volume with your phone's buttons", ("Sleep timer", "Settee+"), ("A queue of what's next", "Settee+"), ("Lock Screen and Dynamic Island", "Settee+"), ("iPad", "Settee+")],
         ["Wake your Kodi box from your phone"],
         ["Control Centre and Home Screen widgets", "Siri and Shortcuts", "Apple Watch remote"],
         now_title="1.0 · at launch",
-        lead="Settee 1.0 covers everything you do from the sofa. Here's where it goes next."),
+        lead="Settee 1.0 covers everything you do from the sofa. The remote is free; Settee+ unlocks your library and the rest for £1.99, once, after a 7-day free trial. Here's where it goes next."),
     shots=["Remote", "Now Playing", "Library", "Continue Watching"]
 )
 page("settee/index.html", "Settee — A beautiful remote for Kodi",
@@ -768,7 +768,7 @@ privacy_body = """  <main class="wrap">
       <h2>Concourse</h2>
       <p>To show live train times, Concourse requests information about the stations and services you look at from National Rail's data services. These requests may pass through a small server I run, which forwards them and returns the results. The request contains only the station or service you asked about, never your location or any identifier from Concourse. Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
       <p><strong>Tracking a train.</strong> If you choose "Track This Train", Concourse shows the train on your Lock Screen and in the Dynamic Island (a Live Activity). To keep it up to date, Concourse sends my server the train's National Rail service code, your two station codes and an Apple push code for that one Live Activity, so updates can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. I keep these only while the train is being tracked: they're deleted when the train arrives, if it's cancelled, when you stop tracking, or after 8 hours at most. Apple delivers the updates under its own privacy policy.</p>
-      <p><strong>Following and meeting a train.</strong> If you follow a train (perhaps one someone else is catching) or meet someone off one, Concourse sends my server that train's details (the day, the two station codes, its timetabled times and, once it's running, its National Rail service code), an Apple push code (a "device token") so notifications can reach your device through Apple's push service, and, only if you type one, a first name to use in the notifications. Your location is never sent. I keep these only to send the notifications: they're deleted a couple of hours after the train arrives or is cancelled, when you stop following it, and in any case within a day of the train being due. My lawful basis is your consent, which you can withdraw at any time by stopping following the train or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
+      <p><strong>Following and meeting a train.</strong> If you follow a train (perhaps one someone else is catching) or meet someone off one, Concourse sends my server that train's details (the day, the two station codes, its timetabled times and, once it's running, its National Rail service code), an Apple push code (a "device token") so notifications can reach your device through Apple's push service, and, only if you type one, a first name to use in the notifications. So the train can appear on your Lock Screen by itself, Concourse also sends an Apple push code for starting a Live Activity and the words to show on it (the operator, the station names and the timetabled time), and my server starts it 30 minutes before the train leaves, or before it arrives if you're meeting it. Your location is never sent. I keep these only to send the notifications: they're deleted a couple of hours after the train arrives or is cancelled, when you stop following it, and in any case within a day of the train being due. My lawful basis is your consent, which you can withdraw at any time by stopping following the train or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
       <p><strong>Sharing a train.</strong> "Share So Others Can Follow" creates a link containing only the train's details (the day, station codes, timetabled times and, on the day, its service code). It contains no name or location. Opening it shows a page on this website, or opens Concourse if it's installed.
 
       <h2>Lineside</h2>
@@ -784,6 +784,7 @@ privacy_body = """  <main class="wrap">
 
       <h2>Settee</h2>
       <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. The address of your Kodi, and any username and password you enter for it, are stored on your device, with the password kept in the iOS Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
+      <p>Settee+ and its free trial are one-off purchases handled by Apple through the App Store. Settee checks them on your device; nothing about your purchase is sent to me.</p>
 
       <h2>Information from Apple</h2>
       <p>Apple may provide me with aggregated, anonymous App Store information, such as download numbers. If you have chosen to share analytics with app developers in your device settings, Apple may also share anonymised crash reports and usage statistics. I use these only to fix problems and improve the apps. They do not identify you.</p>
