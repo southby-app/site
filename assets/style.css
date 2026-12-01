@@ -307,7 +307,26 @@ h3.sub { font-size: 21px; margin: 52px 0 22px; }
   h3.sub { margin-top: 40px; }
 }
 
-/* Hero: the version line under the button is a small caption, not a second subtitle */
-.hero .release { font-size: 14px; line-height: 1.4; margin: 12px auto 0; color: var(--muted); }
-.hero .release span + span { margin-top: 2px; }
+/* Hero: the button, then an App Store-style strip of facts: status, version, price, devices */
 .hero .btn { margin-top: 30px; }
+.info { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); max-width: calc(var(--cols, 4) * 180px); margin: 44px auto 0;
+  border-top: 1px solid var(--line); }
+.info div { padding: 18px 8px 0; text-align: center; border-left: 1px solid var(--line); }
+.info div:first-child { border-left: 0; }
+.info small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.info b { display: block; font-size: 20px; font-weight: 600; margin: 4px 0 2px; color: var(--text); }
+.info span { display: block; font-size: 13px; color: var(--muted); min-height: 1.4em; }
+.hero .info span { font-size: 13px; }
+@media (max-width: 600px) {
+  .info { margin-top: 36px; }
+  .info div { padding: 14px 4px; }
+  .info b { font-size: 17px; }
+  .info small { font-size: 11px; }
+  .info span { font-size: 12px; }
+  /* Four facts: two by two */
+  .info[data-cols="4"] { grid-template-columns: repeat(2, 1fr); }
+  .info[data-cols="4"] div { border-left: 0; }
+  .info[data-cols="4"] div:nth-child(even) { border-left: 1px solid var(--line); }
+  .info[data-cols="4"] div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+.info b { white-space: nowrap; }

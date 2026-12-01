@@ -7,7 +7,7 @@ import feature_icons
 
 # The repository root (this script lives in _build/). Run: python3 _build/build_site.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = 18  # bump whenever style.css or icons change, so browsers fetch the new files
+VERSION = 19  # bump whenever style.css or icons change, so browsers fetch the new files
 TAGLINE = "Made in Swindon, fuelled by tea · © 2026 Michael Southby"
 ICON_CREDIT = 'Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). '
 
@@ -223,27 +223,53 @@ def release_badge(app):
 
 
 def release_html(app):
-    """Under the app's name on its page: the button, then one line per release, e.g.
-         Version 1.0.12 on the App Store
-         Version 2.0.1 in TestFlight · Request access"""
+    """Under the app's name on its page: the button. Where the app is (status, version, price) is in the
+    info strip below it (see info_strip)."""
     r = RELEASES.get(app, {})
     store, beta = r.get("store"), r.get("testflight")
-    if not store and not beta:
-        return '<span class="btn disabled">Coming soon</span>'
     name = APP_NAMES.get(app, app)
+    if not store and not beta:
+        return f'<a class="btn" href="mailto:support@southby.app?subject={name}%20-%20let%20me%20know">Get notified</a>'
     beta_link = r.get("testflight_url") or f"mailto:support@southby.app?subject={name}%20TestFlight%20access"
     beta_action = "Join the beta" if r.get("testflight_url") else "Request access"
-    lines = []
     if store:
-        button = f'<a class="btn" href="{r.get("store_url") or "#"}">Download on the App Store</a>'
-        lines.append(f"Version {store} on the App Store")
+        return f'<a class="btn" href="{r.get("store_url") or "#"}">Download on the App Store</a>'
+    return f'<a class="btn" href="{beta_link}">{beta_action}</a>'
+
+
+# The price cell in each app's info strip: (headline, small line). None leaves the cell out.
+PRICES = {
+    "afon": ("Free", "Afon+ coming soon"),
+    "concourse": ("Free", "Concourse+ coming soon"),
+    "settee": ("Free", "Settee+ £1.99"),
+    "lineside": ("Free", ""),
+    "kerbside": None,
+    "interchange": None,
+    "glovebox": ("Free", "For two vehicles"),
+}
+
+
+def info_strip(app):
+    """The App Store-style strip under the button: status, version, price and devices."""
+    r = RELEASES.get(app, {})
+    store, beta = r.get("store"), r.get("testflight")
+    name = APP_NAMES.get(app, app)
+    cells = []
+    if store:
+        cells.append(("Status", "Available", "App Store"))
+        beta_link = r.get("testflight_url") or f"mailto:support@southby.app?subject={name}%20TestFlight%20access"
+        sub = f'Beta {beta} · <a href="{beta_link}">Join</a>' if beta else "Latest version"
+        cells.append(("Version", store, sub))
+    elif beta:
+        cells.append(("Status", "Beta", "TestFlight"))
+        cells.append(("Version", beta, "Latest build"))
     else:
-        button = f'<a class="btn" href="{beta_link}">{beta_action}</a>'
-    if beta:
-        tail = f' · <a href="{beta_link}">{beta_action}</a>' if store else ""
-        lines.append(f"Version {beta} in TestFlight{tail}")
-    status = "".join(f"<span>{line}</span>" for line in lines)
-    return f'{button}\n      <p class="release">{status}</p>'
+        cells.append(("Status", "Testing", "Coming soon"))
+    if PRICES.get(app):
+        cells.append(("Price", *PRICES[app]))
+    cells.append(("Works on", "iPhone", "and iPad"))
+    items = "".join(f'<div><small>{label}</small><b>{value}</b><span>{sub}</span></div>' for label, value, sub in cells)
+    return f'<div class="info" data-cols="{len(cells)}" style="--cols:{len(cells)}">{items}</div>'
 
 
 def icon(app, size=""):
@@ -427,6 +453,7 @@ def app_page(app, name, tagline, lead_heading, lead, features, private_text, cal
       <h1>{name}</h1>
       <p>{tagline}</p>
       {release_html(app)}
+      {info_strip(app)}
     </div>
 
     <section class="alt">
