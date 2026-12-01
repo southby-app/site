@@ -6,31 +6,39 @@
   <title>Concourse — Live UK train times</title>
   <meta name="description" content="Concourse shows live UK train times for every National Rail station, beautifully simple. For iPhone and iPad.">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="/assets/style.css?v=16">
-  <link rel="icon" href="/assets/icons/concourse.svg?v=16" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/icons/concourse-touch.png?v=16">
+  <link rel="stylesheet" href="/assets/style.css?v=17">
+  <link rel="icon" href="/assets/icons/concourse.svg?v=17" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icons/concourse-touch.png?v=17">
   <meta name="apple-mobile-web-app-title" content="southby.app">
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="/">southby<span>.app</span></a>
-      <ul>
-        <li><a href="/afon/">Afon</a></li>
-        <li><a href="/concourse/">Concourse</a></li>
-        <li><a href="/settee/">Settee</a></li>
-        <li><a href="/lineside/">Lineside</a></li>
-        <li class="soon"><a href="/kerbside/">Kerbside</a></li>
-        <li class="soon"><a href="/interchange/">Interchange</a></li>
-        <li class="soon"><a href="/glovebox/">Glovebox</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
+      <nav class="menu" aria-label="Main">
+        <details class="apps-menu">
+          <summary>Apps</summary>
+          <div class="flyout">
+            <ul>
+            <li><a href="/afon/"><img src="/assets/icons/afon.svg?v=17" alt="" width="40" height="40"><span><b>Afon</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/concourse/"><img src="/assets/icons/concourse.svg?v=17" alt="" width="40" height="40"><span><b>Concourse</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/settee/"><img src="/assets/icons/settee.svg?v=17" alt="" width="40" height="40"><span><b>Settee</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/lineside/"><img src="/assets/icons/lineside.svg?v=17" alt="" width="40" height="40"><span><b>Lineside</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/interchange/"><img src="/assets/icons/interchange.svg?v=17" alt="" width="40" height="40"><span><b>Interchange</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/kerbside/"><img src="/assets/icons/kerbside.svg?v=17" alt="" width="40" height="40"><span><b>Kerbside</b><small>Coming soon</small></span></a></li>
+            <li><a href="/glovebox/"><img src="/assets/icons/glovebox.svg?v=17" alt="" width="40" height="40"><span><b>Glovebox</b><small>Coming soon</small></span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+      </nav>
     </div>
   </header>
 
   <main>
     <div class="wrap hero">
-      <span class="icon lg" aria-hidden="true"><img src="/assets/icons/concourse.svg?v=16" alt="" width="120" height="120"></span>
+      <span class="icon lg" aria-hidden="true"><img src="/assets/icons/concourse.svg?v=17" alt="" width="120" height="120"></span>
       <h1>Concourse</h1>
       <p>Live UK train times, beautifully simple.</p>
       <a class="btn" href="mailto:support@southby.app?subject=Concourse%20TestFlight%20access">Request access</a>
@@ -41,69 +49,72 @@
       <div class="wrap">
         <h2>Every train, at a glance.</h2>
         <p class="lead">Live information for every National Rail station, without the clutter.</p>
-        <div class="features">
+        <div class="features highlights">
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi15" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi15)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-2 3" /> <path d="m16 19 2 3" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-2 3" /> <path d="m16 19 2 3" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1" /> <path d="m9 15-1-1" /> <path d="m15 15 1-1" /> <path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z" /> <path d="m8 19-2 3" /> <path d="m16 19 2 3" /></g></svg></div>
             <h3>Live departures and arrivals</h3>
             <p>Real-time boards for every National Rail station, with platforms and expected times.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi16" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi16)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" /></g></svg></div>
             <h3>Your nearest station, live</h3>
             <p>Open the app and the next trains from the station nearest you are already there.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi17" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi17)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" /></g></svg></div>
             <h3>Where are you going?</h3>
             <p>Pick a destination and see only the trains that get you there.</p>
           </div>
+        </div>
+        <h3 class="sub">Also in Concourse</h3>
+        <div class="features compact">
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi18" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi18)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></g></svg></div>
             <h3>Stations and journeys</h3>
             <p>Save your stations and regular journeys, so the trains you care about come first.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi19" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi19)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /></g></svg></div>
             <h3>Every stop, explained</h3>
             <p>Live times, platforms, where the train is now, whether it's catching up, and where it divides.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi20" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi20)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></g></svg></div>
             <h3>Station information</h3>
             <p>Facilities, step-free access and help points for every station, one tap away.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi21" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi21)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><polygon points="3 11 22 2 13 21 11 13 3 11" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><polygon points="3 11 22 2 13 21 11 13 3 11" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><polygon points="3 11 22 2 13 21 11 13 3 11" /></g></svg></div>
             <h3>Track your train</h3>
             <p>Follow your train on the Lock Screen and in the Dynamic Island, with an alert if the platform changes or it's cancelled.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi22" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi22)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M22 8c0-2.3-.8-4.3-2-6" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> <path d="M4 2C2.8 3.7 2 5.7 2 8" /></g></svg></div>
             <h3>Follow someone's train</h3>
             <p>Choose a train today or later this week, perhaps one family are catching, and get a notification for its platform, delays, and when it leaves and arrives. It goes on your Lock Screen by itself 30 minutes before it leaves.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi23" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi23)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></g></svg></div>
             <h3>Meet someone off a train</h3>
             <p>Notifications for its platform where you're waiting, any delay, and when it gets in, with the train on your Lock Screen before it arrives.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi24" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi24)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></g></svg></div>
             <h3>Share your train</h3>
             <p>Send a link that opens Concourse ready to follow your train, so family don't have to find it.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi25" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi25)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M10 17V9.5a1 1 0 0 1 5 0" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> <path d="M8 13h5" /> <path d="M8 17h7" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M10 17V9.5a1 1 0 0 1 5 0" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> <path d="M8 13h5" /> <path d="M8 17h7" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M10 17V9.5a1 1 0 0 1 5 0" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> <path d="M8 13h5" /> <path d="M8 17h7" /></g></svg></div>
             <h3>Delay Repay, made easy</h3>
             <p>When your train is late enough to claim, Concourse says so. With Concourse+, it shows what you can claim and has your journey details ready for the form.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi26" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi26)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></g></svg></div>
             <h3>Earlier trains</h3>
             <p>Trains from the last hour too, so you can check whether someone's train left on time.</p>
           </div>
           <div class="feature">
-            <div class="glyph"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="fi27" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#f08c00"/></linearGradient></defs><rect width="100" height="100" fill="url(#fi27)"/><g transform="translate(30 30) scale(4.2)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".28" stroke-width="2.4"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></g><g transform="translate(20 20) scale(2.5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></g></svg></div>
+            <div class="glyph c"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="--glyph-light:#c46f00;--glyph-dark:#ffc94d"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="1.9"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></g></svg></div>
             <h3>Search</h3>
             <p>Find any station by name or code, with your recent and nearby stations ready.</p>
           </div>
@@ -111,17 +122,6 @@
       </div>
     </section>
 
-    <section>
-      <div class="wrap">
-        <h2>A closer look.</h2>
-        <div class="shots">
-          <figure class="shot"><div class="frame"><span>Screenshot<br>coming soon</span></div><figcaption>Trains</figcaption></figure>
-          <figure class="shot"><div class="frame"><span>Screenshot<br>coming soon</span></div><figcaption>Departures</figcaption></figure>
-          <figure class="shot"><div class="frame"><span>Screenshot<br>coming soon</span></div><figcaption>Your train</figcaption></figure>
-          <figure class="shot"><div class="frame"><span>Screenshot<br>coming soon</span></div><figcaption>Station information</figcaption></figure>
-        </div>
-      </div>
-    </section>
 
     <section>
       <div class="wrap">
@@ -144,11 +144,42 @@
         <h2>What's next.</h2>
         <p class="lead">Concourse 1.0 is free. Concourse+ will add extras for regular travellers.</p>
         <div class="grid three">
-          <div class="card road"><span class="road-label now">1.0 · at launch</span><ul><li>Live departures and arrivals</li><li>Your nearest station, live</li><li>Where are you going?</li><li>Saved stations and two saved journeys</li><li>Every stop, with dividing trains</li><li>Station information</li><li>Earlier trains</li><li>Search</li><li>Track your train on the Lock Screen</li><li>A Delay Repay hint when your train is late enough to claim</li><li>Follow a train today or later this week</li><li>Followed trains on your Lock Screen</li><li>Meet someone off a train</li><li>Share your train with family</li><li>Severe disruption in red, from National Rail's own severity</li><li>Help claiming Delay Repay <span class="plus">Concourse+</span></li><li>Follow several trains at once <span class="plus">Concourse+</span></li></ul></div>
-          <div class="card road"><span class="road-label next">Next</span><ul><li>Home Screen widgets and Siri</li><li>Each operator's service status at a glance</li><li>Step-free and accessibility details for each train: wheelchair spaces, accessible toilet, bike spaces</li><li>Engineering works alerts for your journeys <span class="plus">Concourse+</span></li><li>Alerts when an incident affects a train you follow <span class="plus">Concourse+</span></li><li>Unlimited saved journeys <span class="plus">Concourse+</span></li><li>Know your train: coaches, formation and unit numbers <span class="plus">Concourse+</span></li></ul></div>
+          <div class="card road"><span class="road-label now">1.0 · at launch</span><ul><li>Live departures and arrivals</li><li>Your nearest station, live</li><li>Where are you going?</li><li>Saved stations and two saved journeys</li><li>Every stop, with dividing trains</li><li>Station information</li></ul><details class="more-items"><summary>11 more</summary><ul><li>Earlier trains</li><li>Search</li><li>Track your train on the Lock Screen</li><li>A Delay Repay hint when your train is late enough to claim</li><li>Follow a train today or later this week</li><li>Followed trains on your Lock Screen</li><li>Meet someone off a train</li><li>Share your train with family</li><li>Severe disruption in red, from National Rail's own severity</li><li>Help claiming Delay Repay <span class="plus">Concourse+</span></li><li>Follow several trains at once <span class="plus">Concourse+</span></li></ul></details></div>
+          <div class="card road"><span class="road-label next">Next</span><ul><li>Home Screen widgets and Siri</li><li>Each operator's service status at a glance</li><li>Step-free and accessibility details for each train: wheelchair spaces, accessible toilet, bike spaces</li><li>Engineering works alerts for your journeys <span class="plus">Concourse+</span></li><li>Alerts when an incident affects a train you follow <span class="plus">Concourse+</span></li><li>Unlimited saved journeys <span class="plus">Concourse+</span></li></ul><details class="more-items"><summary>1 more</summary><ul><li>Know your train: coaches, formation and unit numbers <span class="plus">Concourse+</span></li></ul></details></div>
           <div class="card road"><span class="road-label later">Later</span><ul><li>Journey planning with changes</li><li>Apple Watch</li></ul></div>
         </div>
         <p class="small">Plans can change. Features arrive when they're ready, not before.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap faq">
+        <h2>Questions.</h2>
+      <details>
+        <summary>Where does Concourse's information come from?</summary>
+        <p>Live train times come from National Rail's real-time data services, the same source used by station departure boards.</p>
+      </details>
+      <details>
+        <summary>Why is a train showing differently from the station board?</summary>
+        <p>Information can change quickly during disruption. Concourse refreshes regularly, but if in doubt, follow the station's own boards and announcements.</p>
+      </details>
+      <details>
+        <summary>Why does Concourse ask for my location?</summary>
+        <p>To show your nearest stations. Your location is only used on your device and is never sent to me. You can say no and search for stations instead.</p>
+      </details>
+      <details>
+        <summary>Can I buy tickets in Concourse?</summary>
+        <p>No. Concourse is for live times and journeys, not tickets.</p>
+      </details>
+      <details>
+        <summary>Can I see trains that have already left?</summary>
+        <p>Yes. Open Earlier trains at the top of a station's board or journey to see the last hour, including when each train actually left.</p>
+      </details>
+      <details>
+        <summary>Where do station facilities come from?</summary>
+        <p>From National Rail's station information. Tap ⓘ on any station's board to see facilities, step-free access and help points. If something looks wrong, check with the station before you travel.</p>
+      </details>
+        <p class="more">More help on the <a href="/support/">Support page</a>.</p>
       </div>
     </section>
 
@@ -174,5 +205,14 @@
       <p class="legal">Concourse is not affiliated with National Rail or any train operator. Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). Apple, Apple Watch, iPad, iPhone and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
   </footer>
+  <script>
+    // Close the Apps menu when you tap elsewhere or press Escape.
+    (function () {
+      var menu = document.querySelector(".apps-menu");
+      if (!menu) return;
+      document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") menu.open = false; });
+    })();
+  </script>
 </body>
 </html>

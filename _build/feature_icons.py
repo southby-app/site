@@ -1,5 +1,4 @@
-# Feature icons for southby.app, drawn the way the app icons are: on the app's own gradient, the
-# symbol large and soft behind, and crisp in front. One rule for every icon, so they read as a set.
+# Feature icons for southby.app. One rule for every icon, so they read as a set (see STYLE below).
 #
 # Symbols from Lucide (https://lucide.dev), ISC licence: (c) Lucide Icons and Contributors.
 # To change one, swap its markup below for another Lucide icon's (24 x 24, drawn with strokes).
@@ -127,19 +126,40 @@ APPS = {"afon": ("#2aa7ff", "#0057d9"), "concourse": ("#ffc94d", "#f08c00"), "se
         "interchange": ("#c0466a", "#5c0f27"), "glovebox": ("#2e8aa3", "#0b3644"),
         "studio": ("#2aa7ff", "#0057d9")}
 
-# The two layers, in a 100 x 100 tile. Behind: 4.2 times size, offset to the bottom right, 28% white.
-# In front: 2.5 times size (60 of 100), centred, solid white.
-BACK = 'translate(30 30) scale(4.2)'
-FRONT = 'translate(20 20) scale(2.5)'
+# Two styles, switched by STYLE:
+#   "C": the symbol on its own, in the app's colour (darker shade in light mode, lighter in dark).
+#   "B": a flat tile in one Apple system colour per meaning, like iOS Settings.
+STYLE = "C"
+
+# For style C, where an app's darker shade is too faint on white, a stronger one for light mode.
+LIGHT_OVERRIDE = {"concourse": "#c46f00"}
+
+# For style B: one colour per meaning, shared by every app so the family reads alike.
+RED, ORANGE, GREEN, BLUE, TEAL, INDIGO, PURPLE, GREY = (
+    "#ff3b30", "#ff9500", "#34c759", "#0a84ff", "#30b0c7", "#5e5ce6", "#af52de", "#8e8e93")
+MEANING = {
+    RED: "warning bell late",
+    ORANGE: "saved favourites advisory dates fuel repay",
+    GREEN: "map near stop spots route destination track stepfree",
+    TEAL: "full rain earlier history",
+    INDIGO: "finds sleep queue library play resume watched",
+    PURPLE: "widget lockscreen tablet phone lock",
+    GREY: "plain gaps info honest search touch type tidy choose share mail car buying",
+}
+TILE = {name: colour for colour, names in MEANING.items() for name in names.split()}
+
+STROKE = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
 
 
 def svg(name, app, uid="g"):
     glyph = GLYPHS[name]
-    a, b = APPS[app]
-    stroke = 'fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"'
-    return (f'<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
-            f'<defs><linearGradient id="{uid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="40" y2="100">'
-            f'<stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient></defs>'
-            f'<rect width="100" height="100" fill="url(#{uid})"/>'
-            f'<g transform="{BACK}" {stroke} stroke-opacity=".28" stroke-width="2.4">{glyph}</g>'
-            f'<g transform="{FRONT}" {stroke} stroke-width="2.1">{glyph}</g></svg>')
+    if STYLE == "B":
+        colour = TILE.get(name, BLUE)
+        return (f'<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+                f'<rect width="24" height="24" fill="{colour}"/>'
+                f'<g transform="translate(4.8 4.8) scale(.6)" {STROKE} stroke="#fff" stroke-width="2.3">{glyph}</g></svg>')
+    light_end, dark_end = APPS[app]
+    light = LIGHT_OVERRIDE.get(app, dark_end)
+    return (f'<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" '
+            f'style="--glyph-light:{light};--glyph-dark:{light_end}">'
+            f'<g {STROKE} stroke="currentColor" stroke-width="1.9">{glyph}</g></svg>')

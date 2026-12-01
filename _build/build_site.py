@@ -1,10 +1,13 @@
 """Generates every page of southby.app from one template so headers and footers stay identical."""
 import os
+import sys
+
+sys.dont_write_bytecode = True  # no __pycache__ folder in the repo
 import feature_icons
 
 # The repository root (this script lives in _build/). Run: python3 _build/build_site.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = 16  # bump whenever style.css or icons change, so browsers fetch the new files
+VERSION = 17  # bump whenever style.css or icons change, so browsers fetch the new files
 TAGLINE = "Made in Swindon, fuelled by tea · © 2026 Michael Southby"
 ICON_CREDIT = 'Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). '
 
@@ -38,16 +41,7 @@ def page(path, title, description, body, extra_footer="", app=None):
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="/">southby<span>.app</span></a>
-      <ul>
-        <li><a href="/afon/">Afon</a></li>
-        <li><a href="/concourse/">Concourse</a></li>
-        <li><a href="/settee/">Settee</a></li>
-        <li><a href="/lineside/">Lineside</a></li>
-        <li class="soon"><a href="/kerbside/">Kerbside</a></li>
-        <li class="soon"><a href="/interchange/">Interchange</a></li>
-        <li class="soon"><a href="/glovebox/">Glovebox</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
+{apps_menu()}
     </div>
   </header>
 
@@ -64,6 +58,15 @@ def page(path, title, description, body, extra_footer="", app=None):
       <p class="legal">{extra_footer}{ICON_CREDIT}{APPLE_TM}</p>
     </div>
   </footer>
+  <script>
+    // Close the Apps menu when you tap elsewhere or press Escape.
+    (function () {{
+      var menu = document.querySelector(".apps-menu");
+      if (!menu) return;
+      document.addEventListener("click", function (e) {{ if (!menu.contains(e.target)) menu.open = false; }});
+      document.addEventListener("keydown", function (e) {{ if (e.key === "Escape") menu.open = false; }});
+    }})();
+  </script>
 </body>
 </html>
 """
@@ -88,6 +91,125 @@ RELEASES = {
 }
 
 APP_NAMES = {"afon": "Afon", "concourse": "Concourse", "settee": "Settee", "lineside": "Lineside", "kerbside": "Kerbside", "interchange": "Interchange", "glovebox": "Glovebox"}
+
+# The order apps appear in the menu and on the home page: furthest along first.
+APP_ORDER = ["afon", "concourse", "settee", "lineside", "interchange", "kerbside", "glovebox"]
+
+# The app in the large card at the top of the home page. Change it whenever there's news.
+FEATURED = "afon"
+
+# One line about each app, for the home page.
+APP_BLURBS = {
+    "afon": "River levels and flood warnings for the places you care about, explained in plain English.",
+    "concourse": "Live UK train times, beautifully simple. Departures, arrivals and your regular journeys at a glance.",
+    "settee": "A beautiful remote for Kodi. Browse your library, pick up where you left off and control playback, all from the sofa.",
+    "lineside": "Railtours, light engines and railway specials, live. Know what's running today and when it's coming past.",
+    "interchange": "London's Tube, trains and buses, live, with step-free first. Concourse's companion for London.",
+    "kerbside": "Bus times with where your bus really is. Starting in Swindon, then the rest of England.",
+    "glovebox": "MOT, tax and recalls for your vehicles, with reminders before anything runs out.",
+}
+
+
+def qa(q, a):
+    return f"""      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>"""
+
+
+def faq_lines(app):
+    return "\n".join(qa(q, a) for q, a in FAQS[app])
+
+
+# Questions and answers for each app: shown on its own page and on the Support page.
+FAQS = {
+    'afon': [
+        ("Where does Afon's data come from?",
+         "River levels and flood warnings come from the Environment Agency's public real-time flood-monitoring service and, in Wales, from Natural Resources Wales. Afon contains public sector information licensed under the Open Government Licence v3.0, including Natural Resources Wales information © Natural Resources Wales and Database Right. Rain forecasts come from Apple Weather. With Afon+, storm overflow data comes from Anglian Water, Northumbrian Water, Severn Trent Water, South West Water, Southern Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water, each licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>; Afon simplifies the statuses and tidies river names. Bathing water quality comes from the Environment Agency."),
+        ('Is Afon free?',
+         "Yes. Flood warnings, river levels, the map, charts, rain forecasts and two saved rivers are free, and always will be. Afon+, coming soon, is a monthly or yearly subscription for people who want more: alerts at a level you choose, unlimited saved rivers, longer history and widgets. It's shared with your family, and you can cancel at any time."),
+        ('Is Afon an official flood warning service?',
+         "No. Afon presents official data, but it can be delayed or unavailable. Always follow official advice. Check GOV.UK Check for flooding or Natural Resources Wales's flood warnings, sign up to their free flood warning services, or call Floodline on 0345 988 1188. If life is at risk, call 999."),
+        ('How do flood warning notifications work?',
+         'When you turn them on, Afon works out on your iPhone or iPad which Environment Agency and Natural Resources Wales flood warning areas are near your places, and sends my server only those area codes and an Apple push code for your iPhone. When the Environment Agency or Natural Resources Wales issues, changes or lifts a warning in one of those areas, you get a notification. Your location is never sent. Turn them off at any time in Afon or in iOS Settings.'),
+        ('Which areas does Afon cover?',
+         'England and Wales, using data from the Environment Agency and Natural Resources Wales.'),
+        ('Why is a reading missing or out of date?',
+         "Monitoring stations sometimes go offline for maintenance or report late. Afon shows the time of each station's last reading, marks it as delayed after 6 hours and offline after 7 days, and greys it out on the map. These are problems at the station, not with Afon, and the agency that runs it is usually already fixing them."),
+        ('Why does Afon ask for my location?',
+         'So it can show the stations and warnings nearest to you. Your location is only used on your device and is never sent to me: Afon only ever asks my server about specific gauges. You can say no and choose a home place in Settings instead.'),
+    ],
+    'concourse': [
+        ("Where does Concourse's information come from?",
+         "Live train times come from National Rail's real-time data services, the same source used by station departure boards."),
+        ('Why is a train showing differently from the station board?',
+         "Information can change quickly during disruption. Concourse refreshes regularly, but if in doubt, follow the station's own boards and announcements."),
+        ('Why does Concourse ask for my location?',
+         'To show your nearest stations. Your location is only used on your device and is never sent to me. You can say no and search for stations instead.'),
+        ('Can I buy tickets in Concourse?',
+         'No. Concourse is for live times and journeys, not tickets.'),
+        ('Can I see trains that have already left?',
+         "Yes. Open Earlier trains at the top of a station's board or journey to see the last hour, including when each train actually left."),
+        ('Where do station facilities come from?',
+         "From National Rail's station information. Tap ⓘ on any station's board to see facilities, step-free access and help points. If something looks wrong, check with the station before you travel."),
+    ],
+    'settee': [
+        ('How do I connect Settee to Kodi?',
+         "In Kodi, go to Settings → Services → Control and turn on 'Allow remote control via HTTP'. Make sure your iPhone or iPad and Kodi are on the same Wi-Fi, then open Settee and it should find Kodi automatically."),
+        ('Why does Settee ask for local network access?',
+         "iOS asks before any app talks to devices on your home network. Settee needs this to find and control Kodi. It doesn't talk to anything else."),
+        ("Settee can't find my Kodi. What can I try?",
+         'Check that remote control via HTTP is enabled in Kodi, that both devices are on the same network, and that local network access is allowed for Settee in Settings → Privacy &amp; Security → Local Network. You can also add Kodi manually by its address.'),
+        ('Is Settee made by the Kodi team?',
+         "No. Settee is an independent app and isn't affiliated with or endorsed by the Kodi project or the XBMC Foundation. Kodi® is a registered trademark of the XBMC Foundation."),
+    ],
+    'lineside': [
+        ("Where does Lineside's information come from?",
+         "From Network Rail's open data, through the Rail Data Marketplace: the published timetable, plans added at short notice, and live train movements. It's the same information the railway runs on, but specials can still change or be cancelled at short notice."),
+        ("Why can't I see which locomotive is on a train?",
+         "It isn't published in Network Rail's open data. The timetable says a train is loco-hauled, but not which locomotive, or whether it's steam or diesel. Lineside won't guess."),
+        ("Why isn't a train I know about showing?",
+         "Check the train types you've chosen: test trains and freight specials are off to start with. Some specials are only planned a day or two ahead, and a few are never published in open data."),
+        ('How does Lineside know which station is nearest me?',
+         "Your iPhone or iPad works it out from each train's route. Your location is never sent to me. You can say no to location and still see every train."),
+        ('Where can I watch from?',
+         'Stations, public footpaths and bridges. Never go onto the railway or trespass on railway land, and follow any instructions from railway staff.'),
+    ],
+    'glovebox': [
+        ("Where does Glovebox's information come from?",
+         "MOT history and safety recalls come from the DVSA (Driver and Vehicle Standards Agency), and tax from the DVLA (Driver and Vehicle Licensing Agency). Glovebox contains public sector information licensed under the Open Government Licence v3.0. It isn't affiliated with either agency."),
+        ('Which vehicles does Glovebox cover?',
+         "Vehicles registered in Great Britain (England, Scotland and Wales). Vehicles registered in Northern Ireland have their MOT records kept separately, so Glovebox can't show them."),
+        ('Is Glovebox free?',
+         'Yes, for two vehicles, with their MOT, tax, recalls, history and reminders. Glovebox+, a monthly or yearly subscription, adds as many vehicles as you like, Buying Check for any vehicle you look up, Watch Out For, and your choice of when reminders arrive.'),
+        ('Why is a date or detail missing?',
+         "Glovebox shows exactly what the DVSA and DVLA hold. New vehicles have no MOT until they're three years old, and some older records are incomplete. If something looks wrong, check it on GOV.UK."),
+        ('Where do the fuel prices come from?',
+         "From the UK Government's Fuel Finder scheme: by law, forecourts must report a price change within 30 minutes. Each price in Glovebox shows when the forecourt last changed it, and prices that haven't changed for over a week are marked. A few prices that can't be right (sent in pounds rather than pence, say) are left out rather than guessed at. Prices can still differ at the pump, so check before you fill up."),
+        ('Is Glovebox a substitute for checking on GOV.UK?',
+         "No. It shows the official records, but they can be delayed. If it matters, for example before you drive or buy, check GOV.UK's own MOT and vehicle tax services."),
+    ],
+}
+
+
+def apps_menu():
+    """The header menu: an Apps flyout listing every app with its icon and status, then About and Support."""
+    items = "\n".join(
+        f'''            <li><a href="/{a}/"><img src="/assets/icons/{a}.svg?v={VERSION}" alt="" width="40" height="40">'''
+        f'''<span><b>{APP_NAMES[a]}</b><small>{release_badge(a)}</small></span></a></li>'''
+        for a in APP_ORDER)
+    return f'''      <nav class="menu" aria-label="Main">
+        <details class="apps-menu">
+          <summary>Apps</summary>
+          <div class="flyout">
+            <ul>
+{items}
+            </ul>
+          </div>
+        </details>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+      </nav>'''
 
 
 def release_badge(app):
@@ -135,11 +257,11 @@ _icon_ids = [0]
 
 
 def feature(icon_name, heading, text, app="studio"):
-    """A feature with its icon, drawn like the app icons (see feature_icons.py)."""
+    """A feature with its icon (see feature_icons.py)."""
     _icon_ids[0] += 1
     art = feature_icons.svg(icon_name, app, f"fi{_icon_ids[0]}")
     return f"""          <div class="feature">
-            <div class="glyph">{art}</div>
+            <div class="glyph {feature_icons.STYLE.lower()}">{art}</div>
             <h3>{heading}</h3>
             <p>{text}</p>
           </div>"""
@@ -192,9 +314,12 @@ def roadmap_html(now, nxt, later, now_title="Now · release 1",
             text, tag = i
             return f'<li>{text} <span class="plus">{tag}</span></li>'
         return f"<li>{i}</li>"
-    def col(title, label, items):
-        lis = "".join(item(i) for i in items)
-        return f"""          <div class="card road"><span class="road-label {label}">{title}</span><ul>{lis}</ul></div>"""
+    def col(title, label, items, show=6):
+        lis = "".join(item(i) for i in items[:show])
+        rest = items[show:]
+        more = (f'<details class="more-items"><summary>{len(rest)} more</summary><ul>{"".join(item(i) for i in rest)}</ul></details>'
+                if rest else "")
+        return f"""          <div class="card road"><span class="road-label {label}">{title}</span><ul>{lis}</ul>{more}</div>"""
     return f"""    <section>
       <div class="wrap">
         <h2>What's next.</h2>
@@ -246,24 +371,56 @@ def pricing_html():
 """
 
 
-def shots_html(labels):
-    """Phone-shaped placeholders until real screenshots are ready."""
-    frames = "\n".join(
-        f'          <figure class="shot"><div class="frame"><span>Screenshot<br>coming soon</span></div><figcaption>{l}</figcaption></figure>'
-        for l in labels)
+def shots_html(app, labels):
+    """Real screenshots, in iPhone-shaped frames. Put them in assets/shots/<app>/ named 1.png, 2.png and so on
+    (or .jpg), in the order of the labels given on the app's page. Until there are any, the section is left out."""
+    frames = []
+    for n, label in enumerate(labels, 1):
+        for ext in ("png", "jpg"):
+            rel = f"assets/shots/{app}/{n}.{ext}"
+            if os.path.exists(os.path.join(ROOT, rel)):
+                frames.append(f'          <figure class="shot"><div class="frame"><img src="/{rel}?v={VERSION}" '
+                              f'alt="{APP_NAMES.get(app, app)}: {label}" loading="lazy"></div><figcaption>{label}</figcaption></figure>')
+                break
+    if not frames:
+        return ""
+    joined = "\n".join(frames)
     return f"""    <section>
       <div class="wrap">
         <h2>A closer look.</h2>
         <div class="shots">
-{frames}
+{joined}
         </div>
       </div>
     </section>
 """
 
 
+def faq_html(app):
+    """The app's questions from the Support page, repeated on its own page."""
+    items = FAQS.get(app)
+    if not items:
+        return ""
+    qs = "\n".join(qa(q, a) for q, a in items)
+    return f"""    <section>
+      <div class="wrap faq">
+        <h2>Questions.</h2>
+{qs}
+        <p class="more">More help on the <a href="/support/">Support page</a>.</p>
+      </div>
+    </section>
+"""
+
+
 def app_page(app, name, tagline, lead_heading, lead, features, private_text, callout, extra="", shots=()):
-    feats = "\n".join(feature(*f, app=app) for f in features)
+    # The first three features are the headline ones, shown large; the rest go in a compact grid.
+    top = "\n".join(feature(*f, app=app) for f in features[:3])
+    rest = "\n".join(feature(*f, app=app) for f in features[3:])
+    more = f"""
+        <h3 class="sub">Also in {name}</h3>
+        <div class="features compact">
+{rest}
+        </div>""" if rest else ""
     return f"""  <main>
     <div class="wrap hero">
       {icon(app, "lg")}
@@ -276,14 +433,15 @@ def app_page(app, name, tagline, lead_heading, lead, features, private_text, cal
       <div class="wrap">
         <h2>{lead_heading}</h2>
         <p class="lead">{lead}</p>
-        <div class="features">
-{feats}
-        </div>
+        <div class="features highlights">
+{top}
+        </div>{more}
       </div>
     </section>
 
-{shots_html(shots) if shots else ""}
+{shots_html(app, shots)}
 {extra}
+{faq_html(app)}
     <section class="alt">
       <div class="wrap">
         <h2>Private by design.</h2>
@@ -297,24 +455,53 @@ def app_page(app, name, tagline, lead_heading, lead, features, private_text, cal
 
 
 # ---------------------------------------------------------------- Home
+def featured_html(app):
+    """The large card at the top of the home page, in the app's own colours."""
+    a, b = feature_icons.APPS[app]
+    return f"""    <section class="featured-wrap">
+      <div class="wrap">
+        <a class="featured" href="/{app}/" style="--fa:{a};--fb:{b}">
+          <div class="featured-text">
+            <span class="eyebrow">{release_badge(app)}</span>
+            <h2>{APP_NAMES[app]}</h2>
+            <p>{APP_BLURBS[app]}</p>
+            <span class="btn light">Find out more</span>
+          </div>
+          {icon(app, "lg")}
+        </a>
+      </div>
+    </section>"""
+
+
+def app_row(app):
+    """One app in the home page list, laid out like the App Store."""
+    return f"""          <a class="app-row" href="/{app}/">
+            {icon(app)}
+            <div class="app-row-text">
+              <h3>{APP_NAMES[app]}</h3>
+              <p>{APP_BLURBS[app]}</p>
+              <span class="status">{release_badge(app)}</span>
+            </div>
+            <span class="view">View</span>
+          </a>"""
+
+
+# ---------------------------------------------------------------- Home
+_rows = "\n".join(app_row(a) for a in APP_ORDER)
 home_body = f"""  <main>
     <div class="wrap hero">
       <h1>Apps that feel at home<br class="wide"> on your iPhone and iPad.</h1>
       <p>Simple, private, Apple-native apps for iPhone and iPad, made by one person in Swindon.</p>
     </div>
 
+{featured_html(FEATURED)}
+
     <section class="alt" id="apps">
       <div class="wrap">
-        <h2>Apps</h2>
+        <h2>All apps.</h2>
         <p class="lead">Small apps, made carefully.</p>
-        <div class="grid apps">
-{app_card("afon", "Afon", "River levels and flood warnings for the places you care about, explained in plain English.")}
-{app_card("concourse", "Concourse", "Live UK train times, beautifully simple. Departures, arrivals and your regular journeys at a glance.")}
-{app_card("settee", "Settee", "A beautiful remote for Kodi. Browse your library, pick up where you left off and control playback, all from the sofa.")}
-{app_card("lineside", "Lineside", "Railtours, light engines and railway specials, live. Know what's running today and when it's coming past.")}
-{app_card("kerbside", "Kerbside", "Bus times with where your bus really is. Starting in Swindon, then the rest of England.")}
-{app_card("interchange", "Interchange", "London's Tube, trains and buses, live, with step-free first. Concourse's companion for London.")}
-{app_card("glovebox", "Glovebox", "MOT, tax and recalls for your vehicles, with reminders before anything runs out.")}
+        <div class="app-list">
+{_rows}
         </div>
       </div>
     </section>
@@ -660,11 +847,6 @@ page("about/index.html", "About — southby.app",
      "How southby.app makes apps: Apple-native, private by design, built on open data, small and focused, fairly priced.", about_body)
 
 # ---------------------------------------------------------------- Support
-def qa(q, a):
-    return f"""      <details>
-        <summary>{q}</summary>
-        <p>{a}</p>
-      </details>"""
 
 support_body = f"""  <main class="wrap">
     <article class="prose">
@@ -677,42 +859,19 @@ support_body = f"""  <main class="wrap">
       </div>
 
       <h2>Afon</h2>
-{qa("Where does Afon's data come from?", "River levels and flood warnings come from the Environment Agency's public real-time flood-monitoring service and, in Wales, from Natural Resources Wales. Afon contains public sector information licensed under the Open Government Licence v3.0, including Natural Resources Wales information © Natural Resources Wales and Database Right. Rain forecasts come from Apple Weather. With Afon+, storm overflow data comes from Anglian Water, Northumbrian Water, Severn Trent Water, South West Water, Southern Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water, each licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>; Afon simplifies the statuses and tidies river names. Bathing water quality comes from the Environment Agency.")}
-{qa("Is Afon free?", "Yes. Flood warnings, river levels, the map, charts, rain forecasts and two saved rivers are free, and always will be. Afon+, coming soon, is a monthly or yearly subscription for people who want more: alerts at a level you choose, unlimited saved rivers, longer history and widgets. It's shared with your family, and you can cancel at any time.")}
-{qa("Is Afon an official flood warning service?", "No. Afon presents official data, but it can be delayed or unavailable. Always follow official advice. Check GOV.UK Check for flooding or Natural Resources Wales's flood warnings, sign up to their free flood warning services, or call Floodline on 0345 988 1188. If life is at risk, call 999.")}
-{qa("How do flood warning notifications work?", "When you turn them on, Afon works out on your iPhone or iPad which Environment Agency and Natural Resources Wales flood warning areas are near your places, and sends my server only those area codes and an Apple push code for your iPhone. When the Environment Agency or Natural Resources Wales issues, changes or lifts a warning in one of those areas, you get a notification. Your location is never sent. Turn them off at any time in Afon or in iOS Settings.")}
-{qa("Which areas does Afon cover?", "England and Wales, using data from the Environment Agency and Natural Resources Wales.")}
-{qa("Why is a reading missing or out of date?", "Monitoring stations sometimes go offline for maintenance or report late. Afon shows the time of each station's last reading, marks it as delayed after 6 hours and offline after 7 days, and greys it out on the map. These are problems at the station, not with Afon, and the agency that runs it is usually already fixing them.")}
-{qa("Why does Afon ask for my location?", "So it can show the stations and warnings nearest to you. Your location is only used on your device and is never sent to me: Afon only ever asks my server about specific gauges. You can say no and choose a home place in Settings instead.")}
+{faq_lines("afon")}
 
       <h2>Concourse</h2>
-{qa("Where does Concourse's information come from?", "Live train times come from National Rail's real-time data services, the same source used by station departure boards.")}
-{qa("Why is a train showing differently from the station board?", "Information can change quickly during disruption. Concourse refreshes regularly, but if in doubt, follow the station's own boards and announcements.")}
-{qa("Why does Concourse ask for my location?", "To show your nearest stations. Your location is only used on your device and is never sent to me. You can say no and search for stations instead.")}
-{qa("Can I buy tickets in Concourse?", "No. Concourse is for live times and journeys, not tickets.")}
-{qa("Can I see trains that have already left?", "Yes. Open Earlier trains at the top of a station's board or journey to see the last hour, including when each train actually left.")}
-{qa("Where do station facilities come from?", "From National Rail's station information. Tap ⓘ on any station's board to see facilities, step-free access and help points. If something looks wrong, check with the station before you travel.")}
+{faq_lines("concourse")}
 
       <h2>Settee</h2>
-{qa("How do I connect Settee to Kodi?", "In Kodi, go to Settings → Services → Control and turn on 'Allow remote control via HTTP'. Make sure your iPhone or iPad and Kodi are on the same Wi-Fi, then open Settee and it should find Kodi automatically.")}
-{qa("Why does Settee ask for local network access?", "iOS asks before any app talks to devices on your home network. Settee needs this to find and control Kodi. It doesn't talk to anything else.")}
-{qa("Settee can't find my Kodi. What can I try?", "Check that remote control via HTTP is enabled in Kodi, that both devices are on the same network, and that local network access is allowed for Settee in Settings → Privacy &amp; Security → Local Network. You can also add Kodi manually by its address.")}
-{qa("Is Settee made by the Kodi team?", "No. Settee is an independent app and isn't affiliated with or endorsed by the Kodi project or the XBMC Foundation. Kodi® is a registered trademark of the XBMC Foundation.")}
+{faq_lines("settee")}
 
       <h2>Lineside</h2>
-{qa("Where does Lineside's information come from?", "From Network Rail's open data, through the Rail Data Marketplace: the published timetable, plans added at short notice, and live train movements. It's the same information the railway runs on, but specials can still change or be cancelled at short notice.")}
-{qa("Why can't I see which locomotive is on a train?", "It isn't published in Network Rail's open data. The timetable says a train is loco-hauled, but not which locomotive, or whether it's steam or diesel. Lineside won't guess.")}
-{qa("Why isn't a train I know about showing?", "Check the train types you've chosen: test trains and freight specials are off to start with. Some specials are only planned a day or two ahead, and a few are never published in open data.")}
-{qa("How does Lineside know which station is nearest me?", "Your iPhone or iPad works it out from each train's route. Your location is never sent to me. You can say no to location and still see every train.")}
-{qa("Where can I watch from?", "Stations, public footpaths and bridges. Never go onto the railway or trespass on railway land, and follow any instructions from railway staff.")}
+{faq_lines("lineside")}
 
       <h2>Glovebox</h2>
-{qa("Where does Glovebox's information come from?", "MOT history and safety recalls come from the DVSA (Driver and Vehicle Standards Agency), and tax from the DVLA (Driver and Vehicle Licensing Agency). Glovebox contains public sector information licensed under the Open Government Licence v3.0. It isn't affiliated with either agency.")}
-{qa("Which vehicles does Glovebox cover?", "Vehicles registered in Great Britain (England, Scotland and Wales). Vehicles registered in Northern Ireland have their MOT records kept separately, so Glovebox can't show them.")}
-{qa("Is Glovebox free?", "Yes, for two vehicles, with their MOT, tax, recalls, history and reminders. Glovebox+, a monthly or yearly subscription, adds as many vehicles as you like, Buying Check for any vehicle you look up, Watch Out For, and your choice of when reminders arrive.")}
-{qa("Why is a date or detail missing?", "Glovebox shows exactly what the DVSA and DVLA hold. New vehicles have no MOT until they're three years old, and some older records are incomplete. If something looks wrong, check it on GOV.UK.")}
-{qa("Where do the fuel prices come from?", "From the UK Government's Fuel Finder scheme: by law, forecourts must report a price change within 30 minutes. Each price in Glovebox shows when the forecourt last changed it, and prices that haven't changed for over a week are marked. A few prices that can't be right (sent in pounds rather than pence, say) are left out rather than guessed at. Prices can still differ at the pump, so check before you fill up.")}
-{qa("Is Glovebox a substitute for checking on GOV.UK?", "No. It shows the official records, but they can be delayed. If it matters, for example before you drive or buy, check GOV.UK's own MOT and vehicle tax services.")}
+{faq_lines("glovebox")}
 
       <h2>All apps</h2>
 {qa("Do I need an account?", "No. None of my apps have accounts. Your settings and saved items are stored on your device.")}

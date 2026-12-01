@@ -6,26 +6,34 @@
   <title>Privacy Policy — southby.app</title>
   <meta name="description" content="How southby.app's apps, Afon, Concourse, Settee, Lineside and Glovebox, handle your personal data.">
   <meta name="color-scheme" content="light dark">
-  <link rel="stylesheet" href="/assets/style.css?v=16">
-  <link rel="icon" href="/assets/favicon.svg?v=16" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon-32.png?v=16" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=16">
+  <link rel="stylesheet" href="/assets/style.css?v=17">
+  <link rel="icon" href="/assets/favicon.svg?v=17" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png?v=17" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=17">
   <meta name="apple-mobile-web-app-title" content="southby.app">
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
       <a class="brand" href="/">southby<span>.app</span></a>
-      <ul>
-        <li><a href="/afon/">Afon</a></li>
-        <li><a href="/concourse/">Concourse</a></li>
-        <li><a href="/settee/">Settee</a></li>
-        <li><a href="/lineside/">Lineside</a></li>
-        <li class="soon"><a href="/kerbside/">Kerbside</a></li>
-        <li class="soon"><a href="/interchange/">Interchange</a></li>
-        <li class="soon"><a href="/glovebox/">Glovebox</a></li>
-        <li><a href="/support/">Support</a></li>
-      </ul>
+      <nav class="menu" aria-label="Main">
+        <details class="apps-menu">
+          <summary>Apps</summary>
+          <div class="flyout">
+            <ul>
+            <li><a href="/afon/"><img src="/assets/icons/afon.svg?v=17" alt="" width="40" height="40"><span><b>Afon</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/concourse/"><img src="/assets/icons/concourse.svg?v=17" alt="" width="40" height="40"><span><b>Concourse</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/settee/"><img src="/assets/icons/settee.svg?v=17" alt="" width="40" height="40"><span><b>Settee</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/lineside/"><img src="/assets/icons/lineside.svg?v=17" alt="" width="40" height="40"><span><b>Lineside</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/interchange/"><img src="/assets/icons/interchange.svg?v=17" alt="" width="40" height="40"><span><b>Interchange</b><small>In TestFlight</small></span></a></li>
+            <li><a href="/kerbside/"><img src="/assets/icons/kerbside.svg?v=17" alt="" width="40" height="40"><span><b>Kerbside</b><small>Coming soon</small></span></a></li>
+            <li><a href="/glovebox/"><img src="/assets/icons/glovebox.svg?v=17" alt="" width="40" height="40"><span><b>Glovebox</b><small>Coming soon</small></span></a></li>
+            </ul>
+          </div>
+        </details>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+      </nav>
     </div>
   </header>
 
@@ -128,5 +136,14 @@
       <p class="legal">Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). Apple, Apple Watch, iPad, iPhone and Siri are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
     </div>
   </footer>
+  <script>
+    // Close the Apps menu when you tap elsewhere or press Escape.
+    (function () {
+      var menu = document.querySelector(".apps-menu");
+      if (!menu) return;
+      document.addEventListener("click", function (e) { if (!menu.contains(e.target)) menu.open = false; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") menu.open = false; });
+    })();
+  </script>
 </body>
 </html>

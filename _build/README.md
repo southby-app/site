@@ -9,3 +9,23 @@ To change the site, edit `build_site.py` and run it from the repository root:
 
 then commit the changed pages. GitHub Pages doesn't publish folders starting with an underscore,
 so this folder never appears on the website.
+
+## Things you'll change most
+
+- `RELEASES` (top of `build_site.py`): each app's TestFlight and App Store versions.
+- `FEATURED`: the app in the large card at the top of the home page.
+- `APP_ORDER` and `APP_BLURBS`: the order of apps in the Apps menu and home page, and their one-liners.
+- `FAQS`: each app's questions, shown on its own page and on the Support page.
+- Each app page's first three features are its headline ones, shown large; the rest go in "Also in".
+
+## Screenshots
+
+Put screenshots in `assets/shots/<app>/`, named `1.png`, `2.png` and so on (or `.jpg`), in the order
+of the labels in that app's `shots=[...]`. An app's "A closer look" section only appears once it
+has at least one. Full-size iPhone screenshots are fine; they're shown in iPhone-shaped frames.
+
+## Feature icons
+
+`feature_icons.py` draws them from Lucide symbols. `STYLE = "C"` shows each symbol on its own in the
+app's colour; `STYLE = "B"` shows flat colour tiles like iOS Settings. Bump `VERSION` whenever
+`style.css` or the icons change, so browsers fetch the new files.
