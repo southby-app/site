@@ -7,7 +7,7 @@ import feature_icons
 
 # The repository root (this script lives in _build/). Run: python3 _build/build_site.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = 19  # bump whenever style.css or icons change, so browsers fetch the new files
+VERSION = 20  # bump whenever style.css or icons change, so browsers fetch the new files
 TAGLINE = "Made in Swindon, fuelled by tea · © 2026 Michael Southby"
 ICON_CREDIT = 'Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). '
 
@@ -95,7 +95,9 @@ APP_NAMES = {"afon": "Afon", "concourse": "Concourse", "settee": "Settee", "line
 # The order apps appear in the menu and on the home page: furthest along first.
 APP_ORDER = ["afon", "concourse", "settee", "lineside", "interchange", "kerbside", "glovebox"]
 
-# The app in the large card at the top of the home page. Change it whenever there's news.
+# The large card at the top of the home page is a carousel of every app that's in TestFlight or on
+# the App Store, in APP_ORDER, moving on every 10 seconds; each visit starts on the next one. FEATURED is the one shown first (and to anyone
+# without JavaScript). Apps join the rotation automatically once RELEASES gives them a version.
 FEATURED = "afon"
 
 # One line about each app, for the home page.
@@ -482,12 +484,11 @@ def app_page(app, name, tagline, lead_heading, lead, features, private_text, cal
 
 
 # ---------------------------------------------------------------- Home
-def featured_html(app):
-    """The large card at the top of the home page, in the app's own colours."""
+def featured_card(app, shown):
+    """One app's large card, in its own colours."""
     a, b = feature_icons.APPS[app]
-    return f"""    <section class="featured-wrap">
-      <div class="wrap">
-        <a class="featured" href="/{app}/" style="--fa:{a};--fb:{b}">
+    hidden = "" if shown else " hidden"
+    return f"""        <a class="featured" href="/{app}/" data-app="{app}" style="--fa:{a};--fb:{b}"{hidden}>
           <div class="featured-text">
             <span class="eyebrow">{release_badge(app)}</span>
             <h2>{APP_NAMES[app]}</h2>
@@ -495,8 +496,56 @@ def featured_html(app):
             <span class="btn light">Find out more</span>
           </div>
           {icon(app, "lg")}
-        </a>
+        </a>"""
+
+
+def featured_html(first):
+    """The carousel at the top of the home page: every app you can get, one card at a time."""
+    apps = [a for a in APP_ORDER if RELEASES.get(a, {}).get("store") or RELEASES.get(a, {}).get("testflight")]
+    if first not in apps:
+        apps.insert(0, first)
+    cards = "\n".join(featured_card(a, a == first) for a in apps)
+    dots = "\n".join(f'          <button type="button" role="tab" aria-label="{APP_NAMES[a]}" '
+                     f'aria-selected="{"true" if a == first else "false"}"></button>' for a in apps) if len(apps) > 1 else ""
+    return f"""    <section class="featured-wrap">
+      <div class="wrap">
+{cards}
+        <div class="featured-dots" role="tablist" aria-label="Featured apps">
+{dots}
+        </div>
       </div>
+      <script>
+        // A carousel: moves on every 10 seconds, pauses while you hover, and each visit starts on the
+        // next app. Dots jump straight to an app. No automatic movement if the device asks to reduce motion.
+        (function () {{
+          var cards = Array.prototype.slice.call(document.querySelectorAll(".featured"));
+          var dots = Array.prototype.slice.call(document.querySelectorAll(".featured-dots button"));
+          if (cards.length < 2) return;
+          var i = 0, timer = null, paused = false;
+          try {{
+            var last = parseInt(localStorage.getItem("featured") || "-1", 10);
+            i = isNaN(last) ? 0 : (last + 1) % cards.length;
+            localStorage.setItem("featured", String(i));
+          }} catch (e) {{}}
+          function show(n) {{
+            i = (n + cards.length) % cards.length;
+            cards.forEach(function (c, k) {{ c.hidden = k !== i; }});
+            dots.forEach(function (d, k) {{ d.setAttribute("aria-selected", k === i ? "true" : "false"); }});
+          }}
+          var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          function start() {{
+            if (still) return;
+            clearInterval(timer);
+            timer = setInterval(function () {{ if (!paused && !document.hidden) show(i + 1); }}, 10000);
+          }}
+          dots.forEach(function (d, k) {{ d.addEventListener("click", function () {{ show(k); start(); }}); }});
+          var wrap = document.querySelector(".featured-wrap");
+          wrap.addEventListener("mouseenter", function () {{ paused = true; }});
+          wrap.addEventListener("mouseleave", function () {{ paused = false; }});
+          show(i);
+          start();
+        }})();
+      </script>
     </section>"""
 
 
