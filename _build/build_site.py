@@ -107,7 +107,7 @@ APP_BLURBS = {
     "settee": "A beautiful remote for Kodi. Browse your library, pick up where you left off and control playback, all from the sofa.",
     "lineside": "Railtours, light engines and railway specials, live. Know what's running today and when it's coming past.",
     "interchange": "London's Tube, trains and buses, live, with step-free first. Concourse's companion for London.",
-    "kerbside": "Bus times with where your bus really is. Starting in Swindon, then the rest of England.",
+    "kerbside": "Bus times with where your bus really is. Starting in Swindon, Wiltshire and Gloucestershire, then the rest of England.",
     "glovebox": "MOT, tax and recalls for your vehicles, with reminders before anything runs out.",
 }
 
@@ -129,7 +129,7 @@ FAQS = {
         ("Where does Afon's data come from?",
          "River levels and flood warnings come from the Environment Agency's public real-time flood-monitoring service and, in Wales, from Natural Resources Wales. Afon contains public sector information licensed under the Open Government Licence v3.0, including Natural Resources Wales information © Natural Resources Wales and Database Right. Rain forecasts come from Apple Weather. With Afon+, storm overflow data comes from Anglian Water, Northumbrian Water, Severn Trent Water, South West Water, Southern Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water, each licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>; Afon simplifies the statuses and tidies river names. Bathing water quality comes from the Environment Agency."),
         ('Is Afon free?',
-         "Yes. Flood warnings, river levels, the map, charts, rain forecasts and two saved rivers are free, and always will be. Afon+, coming soon, is a monthly or yearly subscription for people who want more: alerts at a level you choose, unlimited saved rivers, longer history and widgets. It's shared with your family, and you can cancel at any time."),
+         "Yes. Flood warnings, river levels, the map, charts, rain forecasts and two saved rivers are free, and always will be. Afon+ is £1.99 a month or £14.99 a year, with a free week to try it, for people who want more: alerts at a level you choose, unlimited saved rivers, storm overflows and bathing water, 21 days of history and widgets. It's shared with your family, and you can cancel at any time."),
         ('Is Afon an official flood warning service?',
          "No. Afon presents official data, but it can be delayed or unavailable. Always follow official advice. Check GOV.UK Check for flooding or Natural Resources Wales's flood warnings, sign up to their free flood warning services, or call Floodline on 0345 988 1188. If life is at risk, call 999."),
         ('How do flood warning notifications work?',
@@ -183,7 +183,7 @@ FAQS = {
         ('Which vehicles does Glovebox cover?',
          "Vehicles registered in Great Britain (England, Scotland and Wales). Vehicles registered in Northern Ireland have their MOT records kept separately, so Glovebox can't show them."),
         ('Is Glovebox free?',
-         'Yes, for two vehicles, with their MOT, tax, recalls, history and reminders. Glovebox+, a monthly or yearly subscription, adds as many vehicles as you like, Buying Check for any vehicle you look up, Watch Out For, and your choice of when reminders arrive.'),
+         'Yes, for two vehicles, with their MOT, tax, recalls, history and reminders. Glovebox+, a monthly or yearly subscription, adds as many vehicles as you like, Buying Check for any vehicle you look up, how that model does at its MOTs, Watch Out For, and your choice of when reminders arrive.'),
         ('Why is a date or detail missing?',
          "Glovebox shows exactly what the DVSA and DVLA hold. New vehicles have no MOT until they're three years old, and some older records are incomplete. If something looks wrong, check it on GOV.UK."),
         ('Where do the fuel prices come from?',
@@ -241,7 +241,7 @@ def release_html(app):
 
 # The price cell in each app's info strip: (headline, small line). None leaves the cell out.
 PRICES = {
-    "afon": ("Free", "Afon+ coming soon"),
+    "afon": ("Free", "Afon+ from £1.99"),
     "concourse": ("Free", "Concourse+ coming soon"),
     "settee": ("Free", "Settee+ £1.99"),
     "lineside": ("Free", ""),
@@ -378,19 +378,20 @@ def pricing_html():
               <li>24-hour and 7-day charts</li>
               <li>Rain forecast</li>
               <li>Two saved rivers</li>
+              <li>In English or Welsh</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Afon+ <span class="plus">Coming soon</span></h3>
-            <p class="small">Monthly or yearly subscription. Shared with your family.</p>
+            <h3>Afon+</h3>
+            <p class="small">£1.99 a month or £14.99 a year, with a free week to try it. Shared with your family.</p>
             <ul>
-              <li>Alerts when your river passes a level you choose, or rises fast</li>
-              <li>Alerts for more places</li>
-              <li>Unlimited saved rivers</li>
-              <li>21-day history and detailed rain charts</li>
+              <li>Alerts at a level you choose, and when a river rises fast</li>
+              <li>Save as many rivers as you like</li>
+              <li>Compare up to three rivers on one chart</li>
+              <li>Storm overflows and bathing water quality</li>
+              <li>21 days of history on every gauge</li>
+              <li>Hour-by-hour rain charts for each river</li>
               <li>Home Screen and Lock Screen widgets</li>
-              <li>Compare rivers on one chart</li>
-              <li>Conditions for swimmers and paddlers</li>
             </ul>
           </div>
         </div>
@@ -613,6 +614,11 @@ afon_body = app_page(
         ("rain", "Rain forecast", "How much rain is on the way near you over the next 24 hours, hour by hour, from Apple Weather."),
         ("along", "Along the river", "See the other gauges on the same river, so you know what's coming downstream."),
         ("gaps", "Honest about gaps", "If a gauge stops reporting, Afon says so, with the time of its last reading."),
+        ("welsh", "Cymraeg", "Afon in Welsh as well as English, following your device's own language setting for the app."),
+        ("tablet", "Made for iPad", "Your rivers, the map and a river's page side by side."),
+        ("bell", "Level alerts with Afon+", "A notification when a river reaches a level you choose, or starts rising fast."),
+        ("water", "Water quality with Afon+", "Storm overflows near each gauge and bathing water quality, on the gauge page and the map."),
+        ("compare", "Compare with Afon+", "Up to three rivers on one chart, and 21 days of history on every gauge."),
         ("widget", "Widgets with Afon+", "Your saved rivers at a glance on the Home Screen and Lock Screen, without opening the app."),
     ],
     "Afon has no account, no ads and no tracking. Your location and saved places stay on your device. Flood warning notifications only need the codes of the warning areas near your places, never where you are.",
@@ -627,18 +633,18 @@ afon_body = app_page(
     ]) + audience_html("Made for people who live and play by water.", [
         "Homeowners near rivers", "Anglers", "Kayakers and paddleboarders", "Walkers and dog walkers",
         "Allotment holders", "Farmers", "Wild swimmers", "Anyone who's ever wondered 'is it up?'"]) + roadmap_html(
-        ["Flood warnings near you, with notifications", "River levels with 24-hour and 7-day charts", "Plain-English summaries",
-         "Full-screen map with warning outlines", "How full each river is", "Rain forecast", "Other gauges on the same river",
-         "Two saved rivers"],
-        ["Wales", "5-day flood risk outlook", "How today compares with the river's history",
-         ("Alerts when your river passes a level you choose", "Afon+"), ("Alerts when a river is rising fast", "Afon+"),
-         ("Alerts for more places", "Afon+"), ("Unlimited saved rivers", "Afon+"),
-         ("21-day history and detailed rain charts", "Afon+"), ("Home Screen and Lock Screen widgets", "Afon+"),
-         ("Compare rivers on one chart", "Afon+"), ("Conditions for swimmers and paddlers", "Afon+"),
-         "Siri and Shortcuts", ("Storm overflows and water quality, if the data proves reliable", "Afon+")],
+        ["Flood warnings near you, with notifications", "England and Wales, in English or Welsh",
+         "River levels with 24-hour and 7-day charts", "Plain-English summaries", "How today compares with other years",
+         "5-day flood risk outlook", "Full-screen map with warning outlines", "How full each river is", "Rain forecast",
+         "Other gauges on the same river", "Two saved rivers", "iPad",
+         ("Alerts at a level you choose, and when a river rises fast", "Afon+"), ("Save as many rivers as you like", "Afon+"),
+         ("Compare rivers on one chart", "Afon+"), ("Storm overflows and bathing water quality", "Afon+"),
+         ("21 days of history", "Afon+"), ("Hour-by-hour rain charts for each river", "Afon+"),
+         ("Home Screen and Lock Screen widgets", "Afon+")],
+        ["Siri and Shortcuts"],
         ["Live Activities while a river is rising", "Apple Watch", "Tides", "Rain gauges", "Rivers beyond the UK, starting with the USA"],
         now_title="1.0 · at launch",
-        lead="Afon 1.0 is free and does the important things well. Here's where it goes next.") + pricing_html(),
+        lead="Everything to do with safety is free; Afon+ adds more. Here's what's in 1.0, and where it goes next.") + pricing_html(),
     shots=["Your rivers", "River detail", "Map", "Flood warning"]
 )
 page("afon/index.html", "Afon — River levels and flood warnings",
@@ -666,6 +672,9 @@ concourse_body = app_page(
         ("repay", "Delay Repay, made easy", "When your train is late enough to claim, Concourse says so. With Concourse+, it shows what you can claim and has your journey details ready for the form."),
         ("earlier", "Earlier trains", "Trains from the last hour too, so you can check whether someone's train left on time."),
         ("search", "Search", "Find any station by name or code, with your recent and nearby stations ready."),
+        ("warning", "Disruption", "Problems at your stations, shown once each, in red when no trains are running."),
+        ("offline", "Works without signal", "The last board for each station is kept, marked with when it was saved."),
+        ("tablet", "Made for iPad", "Your journeys and stations beside the board you're looking at."),
     ],
     "Concourse has no account, no ads and no tracking. Your location and favourites stay on your device.",
     "Concourse is an independent app and isn't affiliated with National Rail or any train operator. "
@@ -681,13 +690,14 @@ concourse_body = app_page(
          "Every stop, with dividing trains", "Station information", "Earlier trains", "Search",
          "Track your train on the Lock Screen", "A Delay Repay hint when your train is late enough to claim",
          "Follow a train today or later this week", "Followed trains on your Lock Screen", "Meet someone off a train", "Share your train with family",
-         "Severe disruption in red, from National Rail's own severity",
-         ("Help claiming Delay Repay", "Concourse+"), ("Follow several trains at once", "Concourse+")],
+         "Severe disruption in red, from National Rail's own severity", "Works without signal", "iPad",
+         ("Help claiming Delay Repay", "Concourse+"), ("Follow several trains at once", "Concourse+"),
+         ("Save as many journeys as you like", "Concourse+")],
         ["Home Screen widgets and Siri", "Each operator's service status at a glance",
          "Step-free and accessibility details for each train: wheelchair spaces, accessible toilet, bike spaces",
          ("Engineering works alerts for your journeys", "Concourse+"),
          ("Alerts when an incident affects a train you follow", "Concourse+"),
-         ("Unlimited saved journeys", "Concourse+"), ("Know your train: coaches, formation and unit numbers", "Concourse+")],
+         ("Know your train: coaches, formation and unit numbers", "Concourse+")],
         ["Journey planning with changes", "Apple Watch"],
         now_title="1.0 · at launch",
         lead="Concourse 1.0 is free. Concourse+ will add extras for regular travellers."),
@@ -716,6 +726,8 @@ settee_body = app_page(
         ("queue", "Up Next", "Queue films and episodes to play straight after what's on, and see what's coming."),
         ("lockscreen", "On your Lock Screen", "What's playing, how long is left, and play and pause, on the Lock Screen and in the Dynamic Island."),
         ("tablet", "Made for iPad", "On iPad, the remote sits beside your library, so you never leave it to pause or turn it up."),
+        ("subtitles", "Subtitles and audio", "Turn subtitles on or off, choose their language, or pick another soundtrack."),
+        ("tv", "More than one Kodi", "Add the living room and the bedroom, then switch between them."),
     ],
     "Settee talks only to Kodi on your own network. Nothing is sent to me, and there's no account, no ads and no tracking.",
     "Settee is an independent app and isn't affiliated with or endorsed by the Kodi project or the XBMC Foundation. "
@@ -728,8 +740,8 @@ settee_body = app_page(
         "Kodi on Apple TV or a media PC", "Home cinema setups", "Families sharing one library",
         "Anyone who's lost the remote down the sofa"]) + roadmap_html(
         ["Automatic Kodi discovery", "Touch remote and direction pad", "Keyboard input", "Now playing with artwork",
-         ("Films, TV and music, with search", "Settee+"), ("Continue Watching and Up Next", "Settee+"), ("Resume or Start Over", "Settee+"), ("Library update and clean", "Settee+"),
-         "Volume with your phone's buttons", ("Sleep timer", "Settee+"), ("A queue of what's next", "Settee+"), ("Lock Screen and Dynamic Island", "Settee+"), ("iPad", "Settee+")],
+         ("Films, TV and music, with search", "Settee+"), ("Continue Watching and Up Next", "Settee+"), ("Resume or Start Over", "Settee+"), ("Mark as watched", "Settee+"),
+         "Library update and clean", "Subtitles and audio", "More than one Kodi", "Volume with your phone's buttons", ("Sleep timer", "Settee+"), ("A queue of what's next", "Settee+"), ("Lock Screen and Dynamic Island", "Settee+"), ("iPad", "Settee+")],
         ["Wake your Kodi box from your phone"],
         ["Control Centre and Home Screen widgets", "Siri and Shortcuts", "Apple Watch remote"],
         now_title="1.0 · at launch",
@@ -749,7 +761,7 @@ lineside_body = app_page(
     "The trains you won't find on a departure board, from Network Rail's own timetable and live running.",
     [
         ("today", "Today's specials", "Railtours, empty coaches, light engines, test trains and freight specials running today, in time order."),
-        ("choose", "Choose your trains", "Railtours, empty coaches and light engines, test trains, freight specials and booked freight. All on to start; turn off what you don't need in Settings."),
+        ("choose", "Choose your trains", "Railtours, empty coaches and light engines to start. Add test trains, freight specials and booked freight in Settings."),
         ("live", "Live running", "Once a train is on its way, see where it was last reported and how early or late it's running."),
         ("near", "Nearest to you", "For each train, the station on its route closest to you, worked out on your iPhone or iPad."),
         ("spots", "Spots", "Save the stations you watch from and see everything due past them today."),
@@ -761,12 +773,13 @@ lineside_body = app_page(
         ("late", "Late-notice trains", "Specials planned at short notice appear as soon as Network Rail publishes them."),
         ("route", "Map of the route", "Each train's route drawn along the real tracks, with a pin where it was last reported."),
         ("honest", "Honest times", "Times exactly as planned and reported, never guessed. If something isn't in the data, Lineside says so."),
+        ("tablet", "Made for iPad", "Your trains on one side and the one you tap on the other: its times, route and Follow Live."),
     ],
     "Lineside has no account, no ads and no tracking. Your location and spots stay on your device, and the nearest station on each route is worked out there too.",
     "<strong>Stay safe and legal.</strong> Watch from stations, public footpaths and bridges, and never go onto the railway. "
     "Lineside is an independent app and isn't affiliated with Network Rail or any train or charter operator.",
     extra=steps_html([
-        ("Choose what you're interested in", "Every type of special to start, plus booked freight near you. Turn off what you don't need."),
+        ("Choose what you're interested in", "Railtours, light engines and empty coaches to start. Add test trains, freight specials or booked freight near you in Settings."),
         ("Lineside reads Network Rail's data", "The full timetable is checked every night, with late-notice plans and live train movements as they happen."),
         ("Be in the right place", "See which station on the route is nearest you, when the train's due, and whether it's running early or late."),
     ]) + audience_html("Made for people who love trains.", [
@@ -774,7 +787,7 @@ lineside_body = app_page(
         "Heritage railway fans", "Anyone who heard a loco go past and wondered what it was"]) + roadmap_html(
         ["Today's specials, live", "Five train types to choose from", "Nearest station on each route", "Spots, with alerts",
          "Light at your spot, with the weather", "Follow a train live on your Lock Screen", "Route maps along the real tracks",
-         "Coming up: the next seven days", "Search", "Late-notice trains"],
+         "Coming up: the next seven days", "Search", "Late-notice trains", "iPad"],
         ["Map of specials on the move, from real reported positions only",
          "Passing times at spots between stations, from the live staff boards",
          "Follow Live updates straight from the signalling system, often a little sooner"],
@@ -793,23 +806,29 @@ kerbside_body = app_page(
     "kerbside", "Kerbside",
     "Bus times, done properly.",
     "Know where your bus really is.",
-    "Kerbside uses the Bus Open Data Service, the government's open data for local buses in England: timetables, and where each bus actually is. Testing has started in Swindon; the rest of England follows.",
+    "Kerbside uses the Bus Open Data Service, the government's open data for local buses in England: timetables, and where each bus actually is. Swindon, Wiltshire and Gloucestershire are in testing now; the rest of England follows.",
     [
         ("stop", "Stops near you", "The stops around you, nearest first, each with its buses for the next three hours."),
-        ("bus", "Where your bus really is", "Its last reported position on the map, and how many stops away it is. Never a guessed countdown."),
+        ("bus", "Where your bus really is", "Its last reported position on the map, how many stops away it is, and how late or early it was at the last stop. Never a guessed countdown."),
+        ("track", "Track this bus", "Your bus on the Lock Screen and in the Dynamic Island, with an alert a few stops before yours."),
+        ("warning", "Disruptions", "Diversions and closed stops, as councils and bus companies publish them."),
         ("favourites", "Favourite stops", "Star the stops you use and see their next buses as soon as you open the app."),
         ("route", "Every line", "Each line's buses running now, and its stops in each direction."),
         ("map", "Live map", "Every bus reporting around you, with stops when you zoom in. Buses silent for 15 minutes are left off."),
         ("search", "Search", "Find a stop by its name or street, or a line by its number."),
+        ("widget", "Saved Stops widget", "Your stops' next buses on the Home Screen."),
+        ("tablet", "Made for iPad", "Your stops and lines beside the board you're looking at."),
         ("honest", "Honest times", "Scheduled times from the timetable, live positions as reported. If a bus isn't reporting, Kerbside says so."),
     ],
     "Kerbside will have no account, no ads and no tracking. Your location and saved stops stay on your device.",
-    "<strong>Coming soon.</strong> Kerbside is being tested in Swindon now. Email <a href=\"mailto:support@southby.app?subject=Kerbside\">support@southby.app</a> if you'd like to hear when it's ready to try.",
+    "<strong>Coming soon.</strong> Kerbside is being tested in Swindon, Wiltshire and Gloucestershire now. Email <a href=\"mailto:support@southby.app?subject=Kerbside\">support@southby.app</a> if you'd like to hear when it's ready to try.",
     extra=roadmap_html(
         ["Stops near you, with the next three hours", "Where each bus is, in stops away", "Favourite stops",
-         "Every line, with its buses now", "Live map", "Search", "Swindon and the places its buses reach"],
-        ["The rest of England", "How late a bus is, measured at the stop it last passed", "London times from TfL"],
-        ["Home Screen widgets", "Apple Watch"],
+         "Every line, with its buses now", "Live map", "Search", "How late a bus is, measured at the stop it last passed",
+         "Track this bus on your Lock Screen", "Disruptions and closed stops", "Saved Stops widget", "iPad",
+         "Swindon, Wiltshire and Gloucestershire"],
+        ["The rest of England", "London times from TfL"],
+        ["Apple Watch"],
         now_title="1.0 · at launch",
         lead="Kerbside 1.0 starts small and honest. Here's where it goes next."),
 )
@@ -830,15 +849,20 @@ interchange_body = app_page(
         ("stepfree", "Step-free first", "Lifts, and how you board at each platform: level access, ramps, and the step and gap where TfL has measured them. Turn on Step-free First to see them before the trains."),
         ("warning", "Lifts out", "Every lift out of service across the network, in TfL's own words."),
         ("bus", "Buses instead", "When a lift is out, the bus stops near the station and their next buses, as a step-free way on."),
-        ("live", "Every line", "Each line's status in TfL's own words, and its stops, with lifts that are out marked."),
+        ("live", "Every line", "Each line's status in TfL's own words, with planned closures and strikes coming up, and its stops, with lifts that are out marked."),
         ("stop", "London buses", "Every bus stop, with its next buses, and where each bus goes next."),
         ("bell", "Alerts", "When one of your lines starts or stops having problems, and when a lift at one of your saved stations goes out or comes back."),
         ("search", "Search", "Find a station, a line, a bus stop, or a place and the stations nearest it."),
+        ("track", "Track a train", "Follow a train to your platform on the Lock Screen, with TfL's predictions and an alert 2 or 5 minutes before."),
+        ("busy", "How busy it is", "TfL's crowding data: busier or quieter than usual right now, and the busiest times."),
+        ("destination", "Plan a step-free journey", "TfL's Journey Planner with its step-free option, and buses instead when a lift is out."),
+        ("widget", "My Lines widget", "The status of your lines on the Home Screen."),
+        ("tablet", "Made for iPad", "Each list on one side and what you tap on the other."),
         ("route", "Works with Concourse", "At stations with National Rail trains, open Concourse for the departures."),
         ("honest", "Honest information", "Shown exactly as TfL publishes it. Where TfL hasn't recorded something, Interchange doesn't guess."),
     ],
-    "Interchange will have no account, no ads and no tracking. The stations and stops near you are worked out on your iPhone or iPad, so your location never leaves it.",
-    "<strong>Coming soon.</strong> Interchange is being built now. Email <a href=\"mailto:support@southby.app?subject=Interchange\">support@southby.app</a> if you'd like to hear when it's ready to try. "
+    "Interchange has no account, no ads and no tracking. The stations and stops near you are worked out on your iPhone or iPad, so your location never leaves it.",
+    "<strong>In TestFlight now.</strong> Email <a href=\"mailto:support@southby.app?subject=Interchange\">support@southby.app</a> if you'd like to try it. "
     "Interchange is an independent app and isn't affiliated with Transport for London.",
     extra=audience_html("Made for getting around London.", [
         "Wheelchair users", "Parents with buggies", "Anyone with heavy luggage", "Commuters",
@@ -864,14 +888,17 @@ glovebox_body = app_page(
         ("warning", "Recalls", "Any open safety recall the DVSA has for the vehicle, so you know if it needs fixing."),
         ("saved", "Your own dates", "Insurance, servicing and anything else, each with its own reminders. Add any date to Calendar."),
         ("share", "Share its history", "A one-page PDF of the vehicle's MOT history, ready to share when you sell."),
+        ("near", "MOT centres near you", "When an MOT is due within a month, the nearest centres approved to test that vehicle, from DVSA's list. Only a rough area is sent."),
+        ("tablet", "Made for iPad", "Your garage beside the vehicle you're looking at, and fuel prices side by side."),
         ("search", "Look up any vehicle", "Enter any registration to see its MOT, tax and recalls."),
         ("fuel", "Fuel prices near you", "Live prices within 10 miles for your vehicle's fuel, cheapest first, from the government's Fuel Finder scheme, each with when it last changed. Only a rough area is sent, never where you are."),
         ("buying", "Buying Check", "With Glovebox+, the things a buyer would want to know about a vehicle you look up, straight from the DVSA and DVLA. Nothing guessed or scored."),
         ("advisory", "Watch out for", "With Glovebox+, advisories that keep coming back MOT after MOT."),
+        ("chart", "This model at its MOTs", "With Glovebox+, how many of the same make, model and year failed first time last year, against everything that age, and where most failures were."),
         ("honest", "Honest information", "Exactly what the DVSA and DVLA record. If something isn't in their records, Glovebox says so."),
     ],
     "Glovebox has no account, no ads and no tracking. Your vehicles and dates stay on your iPhone or iPad. Only a registration is sent, to look it up, and for fuel prices only a rough area about 12 miles across, never where you are.",
-    "<strong>Coming soon.</strong> Glovebox is being tested now. Two vehicles are free; Glovebox+ adds as many as you like, Buying Check, Watch Out For and your choice of reminder times. "
+    "<strong>Coming soon.</strong> Glovebox is being tested now. Two vehicles are free; Glovebox+ adds as many as you like, Buying Check, Watch Out For, how the model does at its MOTs and your choice of reminder times. "
     "Email <a href=\"mailto:support@southby.app?subject=Glovebox\">support@southby.app</a> if you'd like to hear when it's ready to try. "
     "Glovebox is an independent app and isn't affiliated with the DVSA or DVLA.",
 )
@@ -1015,6 +1042,7 @@ privacy_body = """  <main class="wrap">
       <h2>Glovebox</h2>
       <p>Glovebox gets MOT history and recalls from the DVSA and vehicle tax from the DVLA through a small server I run (api.southby.app). To look a vehicle up, your device sends my server only its registration: never your location, your other vehicles or any identifier from Glovebox. The registration is sent in the body of the request, so it doesn't appear in web server logs, and my server never logs it. To avoid asking the DVSA and DVLA again for the same vehicle, my server keeps each answer in memory for up to six hours, then forgets it; it's never written to disk. To stop the service being used to work through the DVSA's and DVLA's records, it limits how many new lookups one address can make in an hour, keeping addresses only as a one-way hash, only in memory and only for an hour.</p>
       <p><strong>Fuel prices.</strong> If you use the Fuel tab and allow location, your device works out a grid square about 12 miles (20 km) across that you're in, and sends my server only that square's number, never your location. My server answers with the forecourts in that square and the squares around it, and your device works out which are nearest. The square isn't stored or logged by me, and Glovebox doesn't track where you go. My server gets the prices from the UK Government's Fuel Finder service; nothing about you is sent to it. You can say no to location and use the rest of Glovebox as before.</p>
+      <p><strong>MOT centres.</strong> When a vehicle's MOT is due within a month, Glovebox can show the testing centres near you. It works the same way as fuel prices: your device sends my server only the number of the grid square about 12 miles (20 km) across that you're in, and the vehicle's MOT test class (car, motorbike and so on), never your location or the vehicle's registration. My server answers with the approved centres in that area, and your device works out which are nearest.</p>
       <p>Your vehicles, your own dates and your reminders are kept on your device. MOT and tax reminders are worked out and scheduled on your device, with no server involved. Adding a date to Calendar uses Apple's own screen, so Glovebox never has access to your calendars. A shared MOT history PDF is made on your device and goes only where you send it.</p>
       <p>Glovebox+ is a subscription handled by Apple through the App Store. Glovebox checks it on your device; nothing about your subscription is sent to me.</p>
 
