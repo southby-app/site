@@ -306,3 +306,8 @@ h3.sub { font-size: 21px; margin: 52px 0 22px; }
   .features.compact p { font-size: 13px; }
   h3.sub { margin-top: 40px; }
 }
+
+/* Hero: the version line under the button is a small caption, not a second subtitle */
+.hero .release { font-size: 14px; line-height: 1.4; margin: 12px auto 0; color: var(--muted); }
+.hero .release span + span { margin-top: 2px; }
+.hero .btn { margin-top: 30px; }
