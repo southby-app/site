@@ -586,8 +586,8 @@ home_body = f"""  <main>
     <section>
       <div class="wrap">
         <div class="features">
-{feature("phone", "Apple-native", "Designed to look and behave like it belongs on your iPhone and iPad, built with Apple's own controls. Dark by default, or Light, or matching your device: your choice in Settings.")}
-{feature("lock", "Private by design", "No accounts, no ads, no tracking. Your data stays on your device.")}
+{feature("phone", "Apple-native", "Designed to look and behave like it belongs on your iPhone and iPad, built with Apple's own controls. Matches your device's Light or Dark setting, or choose either in Settings.")}
+{feature("lock", "Private by design", "No accounts, no ads, no tracking. Your data stays on your devices, synced only through your own iCloud.")}
 {feature("mail", "A real person", "southby.app is a small, independent studio. Email support and you'll hear back from me, the person who built the app.")}
         </div>
         <p class="more"><a href="/about/">More about southby.app →</a></p>
@@ -621,7 +621,7 @@ afon_body = app_page(
         ("compare", "Compare with Afon+", "Up to three rivers on one chart, and 21 days of history on every gauge."),
         ("widget", "Widgets with Afon+", "Your saved rivers at a glance on the Home Screen and Lock Screen, without opening the app."),
     ],
-    "Afon has no account, no ads and no tracking. Your location and saved places stay on your device. Flood warning notifications only need the codes of the warning areas near your places, never where you are.",
+    "Afon has no account, no ads and no tracking. Your location stays on your device, and your saved rivers sync only through your own iCloud. Flood warning notifications only need the codes of the warning areas near your places, never where you are.",
     "<strong>Afon is not an official warning service.</strong> Always follow official advice. Check "
     '<a href="https://check-for-flooding.service.gov.uk/">GOV.UK Check for flooding</a>, '
     '<a href="https://flood-warning.naturalresources.wales/">Natural Resources Wales flood warnings</a> or call Floodline on '
@@ -676,7 +676,7 @@ concourse_body = app_page(
         ("offline", "Works without signal", "The last board for each station is kept, marked with when it was saved."),
         ("tablet", "Made for iPad", "Your journeys and stations beside the board you're looking at."),
     ],
-    "Concourse has no account, no ads and no tracking. Your location and favourites stay on your device.",
+    "Concourse has no account, no ads and no tracking. Your location stays on your device, and your saved stations and journeys sync only through your own iCloud.",
     "Concourse is an independent app and isn't affiliated with National Rail or any train operator. "
     "Always check station information before you travel.",
     extra=steps_html([
@@ -775,7 +775,7 @@ lineside_body = app_page(
         ("honest", "Honest times", "Times exactly as planned and reported, never guessed. If something isn't in the data, Lineside says so."),
         ("tablet", "Made for iPad", "Your trains on one side and the one you tap on the other: its times, route and Follow Live."),
     ],
-    "Lineside has no account, no ads and no tracking. Your location and spots stay on your device, and the nearest station on each route is worked out there too.",
+    "Lineside has no account, no ads and no tracking. Your location stays on your device, your spots sync only through your own iCloud, and the nearest station on each route is worked out there too.",
     "<strong>Stay safe and legal.</strong> Watch from stations, public footpaths and bridges, and never go onto the railway. "
     "Lineside is an independent app and isn't affiliated with Network Rail or any train or charter operator.",
     extra=steps_html([
@@ -820,7 +820,7 @@ kerbside_body = app_page(
         ("tablet", "Made for iPad", "Your stops and lines beside the board you're looking at."),
         ("honest", "Honest times", "Scheduled times from the timetable, live positions as reported. If a bus isn't reporting, Kerbside says so."),
     ],
-    "Kerbside will have no account, no ads and no tracking. Your location and saved stops stay on your device.",
+    "Kerbside will have no account, no ads and no tracking. Your location stays on your device, and your saved stops sync only through your own iCloud.",
     "<strong>Coming soon.</strong> Kerbside is being tested in Swindon, Wiltshire and Gloucestershire now. Email <a href=\"mailto:support@southby.app?subject=Kerbside\">support@southby.app</a> if you'd like to hear when it's ready to try.",
     extra=roadmap_html(
         ["Stops near you, with the next three hours", "Where each bus is, in stops away", "Favourite stops",
@@ -861,7 +861,7 @@ interchange_body = app_page(
         ("route", "Works with Concourse", "At stations with National Rail trains, open Concourse for the departures."),
         ("honest", "Honest information", "Shown exactly as TfL publishes it. Where TfL hasn't recorded something, Interchange doesn't guess."),
     ],
-    "Interchange has no account, no ads and no tracking. The stations and stops near you are worked out on your iPhone or iPad, so your location never leaves it.",
+    "Interchange has no account, no ads and no tracking. The stations and stops near you are worked out on your iPhone or iPad, so your location never leaves it. Your saved stations, stops and lines sync only through your own iCloud.",
     "<strong>In TestFlight now.</strong> Email <a href=\"mailto:support@southby.app?subject=Interchange\">support@southby.app</a> if you'd like to try it. "
     "Interchange is an independent app and isn't affiliated with Transport for London.",
     extra=audience_html("Made for getting around London.", [
@@ -897,7 +897,7 @@ glovebox_body = app_page(
         ("chart", "This model at its MOTs", "With Glovebox+, how many of the same make, model and year failed first time last year, against everything that age, and where most failures were."),
         ("honest", "Honest information", "Exactly what the DVSA and DVLA record. If something isn't in their records, Glovebox says so."),
     ],
-    "Glovebox has no account, no ads and no tracking. Your vehicles and dates stay on your iPhone or iPad. Only a registration is sent, to look it up, and for fuel prices only a rough area about 12 miles across, never where you are.",
+    "Glovebox has no account, no ads and no tracking. Your vehicles and dates stay on your devices, synced only through your own iCloud. Only a registration is sent, to look it up, and for fuel prices only a rough area about 12 miles across, never where you are.",
     "<strong>Coming soon.</strong> Glovebox is being tested now. Two vehicles are free; Glovebox+ adds as many as you like, Buying Check, Watch Out For, how the model does at its MOTs and your choice of reminder times. "
     "Email <a href=\"mailto:support@southby.app?subject=Glovebox\">support@southby.app</a> if you'd like to hear when it's ready to try. "
     "Glovebox is an independent app and isn't affiliated with the DVSA or DVLA.",
@@ -991,10 +991,10 @@ page("support/index.html", "Support — southby.app",
 privacy_body = """  <main class="wrap">
     <article class="prose">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 28 November 2026</p>
+      <p class="updated">Last updated: 2 December 2026</p>
 
       <div class="callout">
-        <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your device. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, and Lineside's spot alerts and Follow Live): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
+        <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your devices: your location on the device itself, and saved items and settings there and in your own iCloud account if you use iCloud, where I can't see them. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, and Lineside's spot alerts and Follow Live): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
       </div>
 
       <h2>Who I am</h2>
@@ -1017,7 +1017,7 @@ privacy_body = """  <main class="wrap">
         <li>No accounts or sign-in.</li>
         <li>No advertising, analytics or third-party tracking code.</li>
         <li>Location, if you allow it, is used on your device only. It is never sent to me or stored by me. You can change this at any time in Settings → Privacy &amp; Security → Location Services.</li>
-        <li>Saved items and settings are stored on your device. If you use iCloud backups, they may be included in your backup, which Apple handles under its own privacy policy. I can't access it.</li>
+        <li>Saved items and settings are stored on your device and, if you're signed in to iCloud, synced through your own iCloud account (iCloud's key-value storage, and iCloud Keychain for passwords and API keys) so they're the same on your iPhone and iPad. Apple handles iCloud under its own privacy policy; nothing synced this way comes to me, and I can't access it. Your location and push codes are never synced. Each app's Settings shows whether iCloud sync is on.</li>
         <li>Notifications are generated on your device, except Afon's flood warning notifications, Concourse's train tracking and Lineside's spot alerts, explained below.</li>
       </ul>
 
@@ -1043,11 +1043,11 @@ privacy_body = """  <main class="wrap">
       <p>Glovebox gets MOT history and recalls from the DVSA and vehicle tax from the DVLA through a small server I run (api.southby.app). To look a vehicle up, your device sends my server only its registration: never your location, your other vehicles or any identifier from Glovebox. The registration is sent in the body of the request, so it doesn't appear in web server logs, and my server never logs it. To avoid asking the DVSA and DVLA again for the same vehicle, my server keeps each answer in memory for up to six hours, then forgets it; it's never written to disk. To stop the service being used to work through the DVSA's and DVLA's records, it limits how many new lookups one address can make in an hour, keeping addresses only as a one-way hash, only in memory and only for an hour.</p>
       <p><strong>Fuel prices.</strong> If you use the Fuel tab and allow location, your device works out a grid square about 12 miles (20 km) across that you're in, and sends my server only that square's number, never your location. My server answers with the forecourts in that square and the squares around it, and your device works out which are nearest. The square isn't stored or logged by me, and Glovebox doesn't track where you go. My server gets the prices from the UK Government's Fuel Finder service; nothing about you is sent to it. You can say no to location and use the rest of Glovebox as before.</p>
       <p><strong>MOT centres.</strong> When a vehicle's MOT is due within a month, Glovebox can show the testing centres near you. It works the same way as fuel prices: your device sends my server only the number of the grid square about 12 miles (20 km) across that you're in, and the vehicle's MOT test class (car, motorbike and so on), never your location or the vehicle's registration. My server answers with the approved centres in that area, and your device works out which are nearest.</p>
-      <p>Your vehicles, your own dates and your reminders are kept on your device. MOT and tax reminders are worked out and scheduled on your device, with no server involved. Adding a date to Calendar uses Apple's own screen, so Glovebox never has access to your calendars. A shared MOT history PDF is made on your device and goes only where you send it.</p>
+      <p>Your vehicles, their names and your own dates are kept on your device and synced through your own iCloud to your other devices; your reminder settings sync the same way. MOT and tax reminders are worked out and scheduled on your device, with no server involved. Adding a date to Calendar uses Apple's own screen, so Glovebox never has access to your calendars. A shared MOT history PDF is made on your device and goes only where you send it.</p>
       <p>Glovebox+ is a subscription handled by Apple through the App Store. Glovebox checks it on your device; nothing about your subscription is sent to me.</p>
 
       <h2>Settee</h2>
-      <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. The address of your Kodi, and any username and password you enter for it, are stored on your device, with the password kept in the iOS Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
+      <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. The address of your Kodi, and any username and password you enter for it, are stored on your device and synced through your own iCloud to your other devices, with the password kept in iCloud Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
       <p>Settee+ and its free trial are one-off purchases handled by Apple through the App Store. Settee checks them on your device; nothing about your purchase is sent to me.</p>
 
       <h2>Information from Apple</h2>
