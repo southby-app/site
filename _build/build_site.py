@@ -725,6 +725,8 @@ settee_body = app_page(
         ("sleep", "Sleep timer", "Kodi stops by itself after a set time or at the end of what's on. It's Kodi's own timer, so it works with your phone locked."),
         ("queue", "Up Next", "Queue films and episodes to play straight after what's on, and see what's coming."),
         ("lockscreen", "On your Lock Screen", "What's playing, how long is left, and play and pause, on the Lock Screen and in the Dynamic Island."),
+        ("controls", "In Control Centre", "Play and pause, skip, and turn Kodi up or down without opening Settee, from Control Centre, the Lock Screen or the Action button."),
+        ("voice", "Siri and Shortcuts", "\u201cPause Settee\u201d, \u201cTurn Settee up\u201d or \u201cWhat\u2019s playing on Settee\u201d. Every action is in the Shortcuts app too, and the sleep timer by voice comes with Settee+."),
         ("tablet", "Made for iPad", "On iPad, the remote sits beside your library, so you never leave it to pause or turn it up."),
         ("subtitles", "Subtitles and audio", "Turn subtitles on or off, choose their language, or pick another soundtrack."),
         ("tv", "More than one Kodi", "Add the living room and the bedroom, then switch between them."),
@@ -741,9 +743,10 @@ settee_body = app_page(
         "Anyone who's lost the remote down the sofa"]) + roadmap_html(
         ["Automatic Kodi discovery", "Touch remote and direction pad", "Keyboard input", "Now playing with artwork",
          ("Films, TV and music, with search", "Settee+"), ("Continue Watching and Up Next", "Settee+"), ("Resume or Start Over", "Settee+"), ("Mark as watched", "Settee+"),
-         "Library update and clean", "Subtitles and audio", "More than one Kodi", "Volume with your phone's buttons", ("Sleep timer", "Settee+"), ("A queue of what's next", "Settee+"), ("Lock Screen and Dynamic Island", "Settee+"), ("iPad", "Settee+")],
-        ["Wake your Kodi box from your phone"],
-        ["Control Centre and Home Screen widgets", "Siri and Shortcuts", "Apple Watch remote"],
+         "Library update and clean", "Subtitles and audio", "More than one Kodi", "Volume with your phone's buttons", ("Sleep timer", "Settee+"), ("A queue of what's next", "Settee+"), ("Lock Screen and Dynamic Island", "Settee+"), ("iPad", "Settee+"),
+         "Control Centre buttons", "Siri and Shortcuts", ("Sleep timer by voice", "Settee+")],
+        ["Wake your Kodi box from your phone", ("Home Screen widget", "Settee+")],
+        ["Apple Watch remote"],
         now_title="1.0 · at launch",
         lead="Settee 1.0 covers everything you do from the sofa. The remote is free; Settee+ unlocks your library and the rest for £1.99, once, after a 7-day free trial. Here's where it goes next."),
     shots=["Remote", "Now Playing", "Library", "Continue Watching"]
