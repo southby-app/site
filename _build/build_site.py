@@ -746,8 +746,8 @@ settee_body = app_page(
         ["Automatic Kodi discovery", "Touch remote and direction pad", "Keyboard input", "Now playing with artwork",
          ("Films, TV and music, with search", "Settee+"), ("Continue Watching and Up Next", "Settee+"), ("Resume or Start Over", "Settee+"), ("Mark as watched", "Settee+"),
          "Library update and clean", "Subtitles and audio", "More than one Kodi", "Volume with your phone's buttons", ("Sleep timer", "Settee+"), ("A queue of what's next", "Settee+"), ("Lock Screen and Dynamic Island", "Settee+"), ("iPad", "Settee+"),
-         "Control Centre buttons", "Siri and Shortcuts", ("Sleep timer by voice", "Settee+")],
-        ["Wake your Kodi box from your phone", ("Home Screen widget", "Settee+")],
+         "Control Centre buttons", "Siri and Shortcuts", ("Sleep timer by voice", "Settee+"), "Wake your Kodi box from your phone"],
+        [("Home Screen widget", "Settee+")],
         ["Apple Watch remote"],
         now_title="1.0 · at launch",
         lead="Settee 1.0 covers everything you do from the sofa. The remote is free; Settee+ unlocks your library and the rest for £1.99, once, after a 7-day free trial. Here's where it goes next."),
@@ -1052,7 +1052,7 @@ privacy_body = """  <main class="wrap">
       <p>Glovebox+ is a subscription handled by Apple through the App Store. Glovebox checks it on your device; nothing about your subscription is sent to me.</p>
 
       <h2>Settee</h2>
-      <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. The address of your Kodi, and any username and password you enter for it, are stored on your device and synced through your own iCloud to your other devices, with the password kept in iCloud Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
+      <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. When you tap Wake, it sends a standard Wake-on-LAN message across your home network to switch Kodi on; that message never leaves your network. The address of your Kodi (including its network hardware address, which Settee learns from Kodi so it can wake it), and any username and password you enter for it, are stored on your device and synced through your own iCloud to your other devices, with the password kept in iCloud Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
       <p>Settee+ and its free trial are one-off purchases handled by Apple through the App Store. Settee checks them on your device; nothing about your purchase is sent to me.</p>
 
       <h2>Information from Apple</h2>
