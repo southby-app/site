@@ -127,9 +127,9 @@ def faq_lines(app):
 FAQS = {
     'afon': [
         ("Where does Afon's data come from?",
-         "River levels and flood warnings come from the Environment Agency's public real-time flood-monitoring service and, in Wales, from Natural Resources Wales. Afon contains public sector information licensed under the Open Government Licence v3.0, including Natural Resources Wales information © Natural Resources Wales and Database Right. Rain forecasts come from Apple Weather. With Afon+, storm overflow data comes from Anglian Water, Northumbrian Water, Severn Trent Water, South West Water, Southern Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water, each licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>; Afon simplifies the statuses and tidies river names. Bathing water quality comes from the Environment Agency."),
+         "River levels and flood warnings come from the Environment Agency's public real-time flood-monitoring service and, in Wales, from Natural Resources Wales. Afon contains public sector information licensed under the Open Government Licence v3.0, including Natural Resources Wales information © Natural Resources Wales and Database Right. Rain forecasts come from Apple Weather. With Afon+, storm overflow data comes from Anglian Water, Northumbrian Water, Severn Trent Water, South West Water, Southern Water, Thames Water, United Utilities, Wessex Water and Yorkshire Water, each licensed under <a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>; Afon simplifies the statuses and tidies river names. Bathing water quality and tide gauge readings come from the Environment Agency."),
         ('Is Afon free?',
-         "Yes. Flood warnings, river levels, the map, charts, rain forecasts and two saved rivers are free, and always will be. Afon+ is £1.99 a month or £14.99 a year, with a free week to try it, for people who want more: alerts at a level you choose, unlimited saved rivers, storm overflows and bathing water, 21 days of history and widgets. It's shared with your family, and you can cancel at any time."),
+         "Yes. Flood warnings, river levels, the map, charts, rain forecasts and two saved rivers are free, and always will be. Afon+ is £1.99 a month or £14.99 a year, with a free week to try it, for people who want more: alerts at a level you choose, unlimited saved rivers, storm overflows and bathing water, the tide nearby, 21 days of history and widgets. It's shared with your family, and you can cancel at any time."),
         ('Is Afon an official flood warning service?',
          "No. Afon presents official data, but it can be delayed or unavailable. Always follow official advice. Check GOV.UK Check for flooding or Natural Resources Wales's flood warnings, sign up to their free flood warning services, or call Floodline on 0345 988 1188. If life is at risk, call 999."),
         ('How do flood warning notifications work?',
@@ -620,6 +620,7 @@ afon_body = app_page(
         ("bell", "Level alerts with Afon+", "A notification when a river reaches a level you choose, or starts rising fast."),
         ("water", "Water quality with Afon+", "Storm overflows near each gauge and bathing water quality, on the gauge page and the map."),
         ("compare", "Compare with Afon+", "Up to three rivers on one chart, and 21 days of history on every gauge."),
+        ("tide", "Tides with Afon+", "The sea level now at the nearest tide gauge, rising or falling, with the last high and low water, on tidal and coastal gauges."),
         ("widget", "Widgets with Afon+", "Your saved rivers at a glance on the Home Screen and Lock Screen, without opening the app."),
     ],
     "Afon has no account, no ads and no tracking. Your location stays on your device, and your saved rivers sync only through your own iCloud. Flood warning notifications only need the codes of the warning areas near your places, never where you are.",
@@ -641,9 +642,9 @@ afon_body = app_page(
          ("Alerts at a level you choose, and when a river rises fast", "Afon+"), ("Save as many rivers as you like", "Afon+"),
          ("Compare rivers on one chart", "Afon+"), ("Storm overflows and bathing water quality", "Afon+"),
          ("21 days of history", "Afon+"), ("Hour-by-hour rain charts for each river", "Afon+"),
-         ("Home Screen and Lock Screen widgets", "Afon+")],
+         ("Home Screen and Lock Screen widgets", "Afon+"), ("Live sea level at the nearest tide gauge", "Afon+")],
         ["Live Activities while a river is rising"],
-        ["Apple Watch", "Tides", "Rain gauges", "Rivers beyond the UK, starting with the USA"],
+        ["Apple Watch", "Tide times and predictions", "Rain gauges", "Rivers beyond the UK, starting with the USA"],
         now_title="1.0 · at launch",
         lead="Everything to do with safety is free; Afon+ adds more. Here's what's in 1.0, and where it goes next.") + pricing_html(),
     shots=["Your rivers", "River detail", "Map", "Flood warning"]
@@ -1028,7 +1029,7 @@ privacy_body = """  <main class="wrap">
 
       <h2>Afon</h2>
       <p>Afon gets river levels and flood warnings from the Environment Agency's public flood-monitoring service and Natural Resources Wales, and rain forecasts from Apple's WeatherKit service. To make this fast and reliable, these requests go through a small server I run (api.southby.app), which collects the data and passes it on.</p>
-      <p>Your device only ever asks my server for information about specific river gauges, or for the full list of gauges and flood warnings for England and Wales. It never sends your location, your saved rivers or any identifier from Afon. Working out which gauges and warnings are near you happens on your device. When a rain forecast is needed, my server asks Apple about the area around a gauge, not about you. To find the flood warning areas near your places for notifications, your device asks the Environment Agency and, in and near Wales, the Welsh Government's DataMapWales service directly, so that never passes through my server.</p>
+      <p>Your device only ever asks my server for information about specific river gauges, or for the full list of gauges and flood warnings for England and Wales. It never sends your location, your saved rivers or any identifier from Afon. Working out which gauges and warnings are near you happens on your device. When a rain forecast is needed, my server asks Apple about the area around a gauge, not about you. To find the flood warning areas near your places for notifications, your device asks the Environment Agency and, in and near Wales, the Welsh Government's DataMapWales service directly, so that never passes through my server. With Afon+, tide readings also come straight from the Environment Agency: your device downloads the list of tide gauges and the readings for the one nearest the river gauge you're looking at.</p>
       <p>Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days. If my server can't be reached, Afon may contact the Environment Agency's service directly instead, which will also see your IP address; the Environment Agency's own privacy notice applies to its services.</p>
       <p><strong>Flood warning notifications.</strong> If you turn these on, Afon works out on your device which flood warning areas are near your places, then sends my server those area codes and an Apple push code (a "device token") so a notification can reach your device through Apple's push service. Your location and saved places are never sent. The push code doesn't identify you, and I don't link it to anything else. I keep it only to send these notifications; if Afon hasn't been in touch for 60 days it's deleted automatically, and it's removed as soon as you turn notifications off. My lawful basis is your consent, which you can withdraw at any time in Afon or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
 
