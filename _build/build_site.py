@@ -776,7 +776,7 @@ settee_body = app_page(
         ["Apple Watch remote"],
         now_title="1.0 · at launch",
         lead="Settee covers everything you do from the sofa. The remote and your whole library are free; Settee+ adds Up Next, the sleep timer, the Lock Screen and the iPad layout for £1.99, once, after a 7-day free trial. Here's where it goes next."),
-    shots=["Remote", "Now Playing", "Library", "Continue Watching"]
+    shots=["Library", "Film and episode details", "Remote", "Now Playing"]
 )
 page("settee/index.html", "Settee — A beautiful remote for Kodi",
      "Settee is a beautiful, Apple-native remote for Kodi on iPhone and iPad.",
