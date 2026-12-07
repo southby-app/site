@@ -83,7 +83,7 @@ def page(path, title, description, body, extra_footer="", app=None):
 RELEASES = {
     "afon":      {"store": None, "store_url": None, "testflight": "1.8.5", "testflight_url": None},
     "concourse": {"store": None, "store_url": None, "testflight": "1.1.2", "testflight_url": None},
-    "settee":    {"store": None, "store_url": None, "testflight": "1.14.5", "testflight_url": None},
+    "settee":    {"store": "1.14.5", "store_url": "https://apps.apple.com/app/id6835414713", "testflight": None, "testflight_url": None},
     "lineside":  {"store": None, "store_url": None, "testflight": "1.1.1", "testflight_url": None},
     "kerbside":  {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
     "interchange": {"store": None, "store_url": None, "testflight": "1.0.2", "testflight_url": None},
