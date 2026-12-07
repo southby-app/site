@@ -205,7 +205,9 @@ FAQS = {
         ('Why do reports disappear after a few hours?',
          "A report is a snapshot: snow at 8am may have stopped by lunchtime. People's reports stay on the map for three hours, fading as they get older, then move to Earlier Today until the day is out. Anyone can say it's stopped with Not Snowing."),
         ('What does Flurry send when I report snow?',
-         "Only the first part of your postcode (such as SN25) and how heavy the snow is. If you use your location to find it, Flurry works out the postcode area on your iPhone; your location is never sent."),
+         "Only the first part of your postcode (such as SN25), how heavy the snow is and whether it's settling. If you use your location to find it, Flurry works out the postcode area on your iPhone; your location is never sent."),
+        ('How do snow alerts work?',
+         "Turn them on in Your Area or Settings and choose which you want: Met Office warnings for your area, the chance of snow reaching 20%, 40% or 60%, and snow reported within 10 miles. Flurry sends my server your postcode area, those choices and an Apple push code, never your location. Turn them off at any time in Flurry or in iOS Settings."),
         ('Is Flurry an official warning service?',
          "No. Its warnings are the Met Office's, checked every two minutes, but there can be a delay. Always check the Met Office for the latest warnings, and follow official advice before you travel."),
     ],
@@ -963,26 +965,29 @@ flurry_body = app_page(
     "Where it's snowing, from people who can see it.",
     "Flurry puts the UK's snow on one map: weather stations and airports reporting snow right now, people reporting it from where they are, and the Met Office's own warnings and chance of snow. Every report says where it came from, and nothing is guessed.",
     [
+        ("near", "Your area", "Your postcode area on one page: the Met Office's chance of snow, any warnings, what the nearest weather station sees now and what people near you are reporting."),
+        ("bell", "Snow alerts", "A notification when a Met Office snow or ice warning covers your area, when the chance of snow reaches a level you choose, or when snow is reported nearby."),
         ("map", "Snow on the map", "Weather stations and airports reporting snow in the last two hours, from their own reports, with people's reports beside them."),
-        ("snow", "Snowing here?", "Two taps to say it's snowing where you are and how heavy, or that it's stopped. Only the first part of your postcode is sent."),
+        ("snow", "Snowing here?", "Two taps to say it's snowing where you are, how heavy and whether it's settling, or that it's stopped. Only the first part of your postcode is sent."),
         ("forecast", "Chance of snow", "The Met Office's chance of snow for your postcode area, hour by hour for the next three days, with heavy snow shown separately."),
         ("warning", "Snow and ice warnings", "Met Office warnings on the map and for your area, exactly as issued, checked every two minutes."),
-        ("near", "Your area", "Choose your postcode area once and see its warnings and chance of snow first. Worked out on your iPhone, never sent."),
+        ("share", "Share with #uksnow", "After you report, a card to share: \"#uksnow SN25 6/10\", the way people have posted snow since 2009."),
         ("live", "#uksnow", "Public #uksnow posts from Bluesky and Mastodon, placed by their postcode area, like the original snow map."),
         ("earlier", "Reports fade", "A report is a snapshot, so people's reports fade over three hours, then move to Earlier Today."),
         ("chart", "Hour by hour", "A chart of each hour's chance of snow, so you can see when it's most likely."),
         ("tablet", "Made for iPad", "The map and the reports side by side."),
         ("honest", "Never guessed", "Flurry only shows what someone has reported or the Met Office has forecast, each labelled with where it came from."),
     ],
-    "Flurry has no account, no ads and no tracking. Your location and your area stay on your iPhone or iPad. When you report snow, only the first part of your postcode and how heavy it is are sent.",
+    "Flurry has no account, no ads and no tracking. Your location stays on your iPhone or iPad. When you report snow, only the first part of your postcode, how heavy it is and whether it's settling are sent; alerts need only your postcode area and an Apple push code.",
     "<strong>Coming soon.</strong> Flurry is being tested now, ready for the snow. "
     "Email <a href=\"mailto:support@southby.app?subject=Flurry\">support@southby.app</a> if you'd like to hear when it's ready to try. "
     "Flurry is an independent app and isn't affiliated with the Met Office.",
     extra=roadmap_html(
-        ["Snow seen at weather stations and airports", "Snowing here? and Not snowing", "#uksnow posts on the map",
-         "Met Office chance of snow, hour by hour", "Met Office snow and ice warnings", "Your area", "iPad"],
-        ["Gritting near you: your council's own gritting page", "A nudge to report when snow is forecast near you",
-         "Home Screen widget", "Report snow with Siri"],
+        ["Your area: chance of snow, warnings, nearest station and reports nearby", "Snow alerts",
+         "Snow seen at weather stations and airports", "Snowing here?, settling and Not snowing", "#uksnow posts on the map",
+         "Share your report with #uksnow", "Met Office chance of snow, hour by hour", "Met Office snow and ice warnings", "iPad"],
+        ["Gritting near you: your council's own gritting page", "Home Screen and Lock Screen widgets",
+         "Report snow with Siri"],
         ["Rain or snow on the radar", "Apple Watch"],
         now_title="1.0 · at launch",
         lead="Flurry 1.0 is ready for the first snow. Here's where it goes next."),
@@ -1082,7 +1087,7 @@ privacy_body = """  <main class="wrap">
       <p class="updated">Last updated: 7 December 2026</p>
 
       <div class="callout">
-        <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your devices: your location on the device itself, and saved items and settings there and in your own iCloud account if you use iCloud, where I can't see them. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, and Lineside's spot alerts and Follow Live): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Flurry sends my server the first part of a postcode (such as SN25): with how heavy the snow is when you report it, or to get the chance of snow there. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
+        <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your devices: your location on the device itself, and saved items and settings there and in your own iCloud account if you use iCloud, where I can't see them. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, Lineside's spot alerts and Follow Live, and Flurry's snow alerts): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Flurry sends my server the first part of a postcode (such as SN25): with how heavy the snow is when you report it, or to get the snow forecast and reports for your area; its snow alerts also need an Apple push code. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
       </div>
 
       <h2>Who I am</h2>
@@ -1107,7 +1112,7 @@ privacy_body = """  <main class="wrap">
         <li>No advertising, analytics or third-party tracking code.</li>
         <li>Location, if you allow it, is used on your device only. It is never sent to me or stored by me. You can change this at any time in Settings → Privacy &amp; Security → Location Services.</li>
         <li>Saved items and settings are stored on your device and, if you're signed in to iCloud, synced through your own iCloud account (iCloud's key-value storage, and iCloud Keychain for passwords and API keys) so they're the same on your iPhone and iPad. Apple handles iCloud under its own privacy policy; nothing synced this way comes to me, and I can't access it. Your location and push codes are never synced. Each app's Settings shows whether iCloud sync is on.</li>
-        <li>Notifications are generated on your device, except Afon's flood warning notifications, Concourse's train tracking and Lineside's spot alerts, explained below.</li>
+        <li>Notifications are generated on your device, except Afon's flood warning notifications, Concourse's train tracking, Lineside's spot alerts and Flurry's snow alerts, explained below.</li>
       </ul>
 
       <h2>Afon</h2>
@@ -1137,8 +1142,9 @@ privacy_body = """  <main class="wrap">
 
       <h2>Flurry</h2>
       <p>Flurry gets snow reports, warnings and forecasts from a small server I run (api.southby.app), which collects them from the Met Office, airports' weather reports and public #uksnow posts on Bluesky and Mastodon. Showing the map sends nothing about you.</p>
-      <p><strong>Reporting snow.</strong> When you say it's snowing, or that it's stopped, Flurry sends my server only the first part of your postcode (a postcode district, such as SN25) and how heavy the snow is, from 0 to 10. If you use your location to find your postcode district, Flurry works it out on your device from a list of every district's centre that it downloads; your location is never sent. Reports are shown to everyone on the map for three hours and kept for a day, then deleted. They aren't linked to you or your device. To stop the same person reporting over and over, my server remembers the address a report came from for 15 minutes, in memory only, then forgets it.</p>
-      <p><strong>Your area.</strong> If you choose a postcode district to keep an eye on, it's stored on your device. To show its chance of snow, Flurry asks my server for that district's forecast, sending only the district. Whether a Met Office warning covers it is worked out on your device.</p>
+      <p><strong>Reporting snow.</strong> When you say it's snowing, or that it's stopped, Flurry sends my server only the first part of your postcode (a postcode district, such as SN25), how heavy the snow is, from 0 to 10, and whether it's settling on the ground. If you use your location to find your postcode district, Flurry works it out on your device from a list of every district's centre that it downloads; your location is never sent. Reports are shown to everyone on the map for three hours and kept for a day, then deleted. They aren't linked to you or your device. To stop the same person reporting over and over, my server remembers the address a report came from for 15 minutes, in memory only, then forgets it.</p>
+      <p><strong>Your area.</strong> If you choose a postcode district to keep an eye on, it's stored on your device. To show its chance of snow, the nearest weather station's latest report and the reports near it, Flurry asks my server about that district, sending only the district. Whether a Met Office warning covers it is worked out on your device.</p>
+      <p><strong>Snow alerts.</strong> If you turn these on, Flurry sends my server your postcode district, which alerts you've chosen (warnings, a chance-of-snow level, snow nearby) and an Apple push code (a "device token"), so a notification can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. My server keeps these only to send the alerts, with a note of which alerts it has sent so none repeats, kept for three days. They're deleted as soon as you turn alerts off, and automatically if Flurry hasn't been in touch for 60 days. My lawful basis is your consent, which you can withdraw at any time in Flurry or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
       <p>Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
 
       <h2>Settee</h2>
