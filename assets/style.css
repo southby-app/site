@@ -210,13 +210,17 @@ footer .legal { flex-basis: 100%; margin: 6px 0 0; font-size: 12px; line-height:
 .grid.apps .card.app { flex-direction: column; gap: 16px; }
 
 /* Screenshots, in iPhone-shaped frames */
-.shots { display: grid; gap: 22px; grid-template-columns: repeat(auto-fill, minmax(170px, 220px)); justify-content: center; margin-top: 28px; }
+.shots { display: grid; gap: 22px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 220px)); justify-content: center; margin-top: 28px; }
+.shots.ipad { grid-template-columns: repeat(2, minmax(0, 440px)); }
+.shot.ipad .frame { aspect-ratio: 1210 / 834; border-radius: 22px; }
+.shots-heading { text-align: center; margin: 56px 0 0; font-size: 22px; }
+.shots-note { text-align: center; margin: 8px 0 0; opacity: .7; }
 .shot { margin: 0; text-align: center; }
 .shot .frame { aspect-ratio: 393 / 852; border-radius: 34px; border: 1px solid var(--line); background: var(--bg-alt); overflow: hidden; }
 .shot .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .shot figcaption { margin-top: 12px; font-size: 15px; font-weight: 600; }
 
-@media (max-width: 600px) { .shots { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+@media (max-width: 600px) { .shots { grid-template-columns: repeat(2, 1fr); gap: 16px; } .shots.ipad { grid-template-columns: 1fr; } }
 
 /* Header menu: Apps flyout, About, Support */
 .menu { display: flex; align-items: center; gap: 22px; font-size: 14px; }

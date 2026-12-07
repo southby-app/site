@@ -7,7 +7,7 @@ import feature_icons
 
 # The repository root (this script lives in _build/). Run: python3 _build/build_site.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = 21  # bump whenever style.css or icons change, so browsers fetch the new files
+VERSION = 22  # bump whenever style.css or icons change, so browsers fetch the new files
 TAGLINE = "Made in Swindon, fuelled by tea · © 2026 Michael Southby"
 ICON_CREDIT = 'Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). '
 
@@ -419,26 +419,43 @@ def pricing_html():
 """
 
 
-def shots_html(app, labels):
-    """Real screenshots, in iPhone-shaped frames. Put them in assets/shots/<app>/ named 1.png, 2.png and so on
-    (or .jpg), in the order of the labels given on the app's page. Until there are any, the section is left out."""
-    frames = []
-    for n, label in enumerate(labels, 1):
-        for ext in ("png", "jpg"):
-            rel = f"assets/shots/{app}/{n}.{ext}"
-            if os.path.exists(os.path.join(ROOT, rel)):
-                frames.append(f'          <figure class="shot"><div class="frame"><img src="/{rel}?v={VERSION}" '
-                              f'alt="{APP_NAMES.get(app, app)}: {label}" loading="lazy"></div><figcaption>{label}</figcaption></figure>')
-                break
-    if not frames:
+def shots_html(app, labels, ipad=(), ipad_note=""):
+    """Real screenshots in device-shaped frames. iPhone ones go in assets/shots/<app>/ as 1.jpg, 2.jpg and
+    so on (or .png), iPad ones as ipad-1.jpg and so on, in the order of the labels given on the app's page.
+    Rows are kept even: three across for 3 or 6 shots, otherwise two or four. Until there are any, the
+    section is left out."""
+    def frames(prefix, items, kind):
+        out = []
+        for n, label in enumerate(items, 1):
+            for ext in ("png", "jpg"):
+                rel = f"assets/shots/{app}/{prefix}{n}.{ext}"
+                if os.path.exists(os.path.join(ROOT, rel)):
+                    out.append(f'          <figure class="shot{kind}"><div class="frame"><img src="/{rel}?v={VERSION}" '
+                               f'alt="{APP_NAMES.get(app, app)}: {label}" loading="lazy"></div><figcaption>{label}</figcaption></figure>')
+                    break
+        return out
+    phone, tablet = frames("", labels, ""), frames("ipad-", ipad, " ipad")
+    if not phone and not tablet:
         return ""
-    joined = "\n".join(frames)
+    cols = 3 if len(phone) % 3 == 0 else 4 if len(phone) % 4 == 0 else 2
+    parts = []
+    if phone:
+        joined = "\n".join(phone)
+        parts.append(f"""        <div class="shots" style="--cols: {cols}">
+{joined}
+        </div>""")
+    if tablet:
+        joined = "\n".join(tablet)
+        note = f'\n        <p class="shots-note">{ipad_note}</p>' if ipad_note else ""
+        parts.append(f"""        <h3 class="shots-heading">On iPad.</h3>{note}
+        <div class="shots ipad">
+{joined}
+        </div>""")
+    body = "\n".join(parts)
     return f"""    <section>
       <div class="wrap">
         <h2>A closer look.</h2>
-        <div class="shots">
-{joined}
-        </div>
+{body}
       </div>
     </section>
 """
@@ -460,7 +477,7 @@ def faq_html(app):
 """
 
 
-def app_page(app, name, tagline, lead_heading, lead, features, private_text, callout, extra="", shots=()):
+def app_page(app, name, tagline, lead_heading, lead, features, private_text, callout, extra="", shots=(), ipad_shots=(), ipad_note=""):
     # The first three features are the headline ones, shown large; the rest go in a compact grid.
     top = "\n".join(feature(*f, app=app) for f in features[:3])
     rest = "\n".join(feature(*f, app=app) for f in features[3:])
@@ -488,7 +505,7 @@ def app_page(app, name, tagline, lead_heading, lead, features, private_text, cal
       </div>
     </section>
 
-{shots_html(app, shots)}
+{shots_html(app, shots, ipad_shots, ipad_note)}
 {extra}
 {faq_html(app)}
     <section class="alt">
@@ -776,7 +793,9 @@ settee_body = app_page(
         ["Apple Watch remote"],
         now_title="1.0 · at launch",
         lead="Settee covers everything you do from the sofa. The remote and your whole library are free; Settee+ adds Up Next, the sleep timer, the Lock Screen and the iPad layout for £1.99, once, after a 7-day free trial. Here's where it goes next."),
-    shots=["Library", "Film and episode details", "Remote", "Now Playing"]
+    shots=["Library", "Film and episode details", "Remote", "Now Playing", "TV", "Every season"],
+    ipad_shots=["Your library, with the remote beside it", "Film details, cast and badges"],
+    ipad_note="With Settee+, the remote sits beside your library on iPad."
 )
 page("settee/index.html", "Settee — A beautiful remote for Kodi",
      "Settee is a beautiful, Apple-native remote for Kodi on iPhone and iPad.",
