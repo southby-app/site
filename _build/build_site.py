@@ -884,7 +884,7 @@ kerbside_body = app_page(
         lead="Kerbside 1.0 starts small and honest. Here's where it goes next."),
 )
 page("kerbside/index.html", "Kerbside — Bus times, done properly",
-     "Kerbside: bus times with where your bus really is. Testing in Swindon now, coming soon from southby.app.",
+     "Kerbside: bus times with where your bus really is. Testing in Swindon, Wiltshire and Gloucestershire now, coming soon from southby.app.",
      kerbside_body, "Will contain public sector information from the Bus Open Data Service, licensed under the Open Government Licence v3.0. ",
      app="kerbside")
 
