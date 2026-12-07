@@ -7,7 +7,7 @@ import feature_icons
 
 # The repository root (this script lives in _build/). Run: python3 _build/build_site.py
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = 20  # bump whenever style.css or icons change, so browsers fetch the new files
+VERSION = 21  # bump whenever style.css or icons change, so browsers fetch the new files
 TAGLINE = "Made in Swindon, fuelled by tea · © 2026 Michael Southby"
 ICON_CREDIT = 'Feature icons based on <a href="https://lucide.dev">Lucide</a> (ISC licence). '
 
@@ -88,12 +88,13 @@ RELEASES = {
     "kerbside":  {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
     "interchange": {"store": None, "store_url": None, "testflight": "1.0.2", "testflight_url": None},
     "glovebox":  {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
+    "flurry":    {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
 }
 
-APP_NAMES = {"afon": "Afon", "concourse": "Concourse", "settee": "Settee", "lineside": "Lineside", "kerbside": "Kerbside", "interchange": "Interchange", "glovebox": "Glovebox"}
+APP_NAMES = {"afon": "Afon", "concourse": "Concourse", "settee": "Settee", "lineside": "Lineside", "kerbside": "Kerbside", "interchange": "Interchange", "glovebox": "Glovebox", "flurry": "Flurry"}
 
 # The order apps appear in the menu and on the home page: furthest along first.
-APP_ORDER = ["afon", "concourse", "settee", "lineside", "interchange", "kerbside", "glovebox"]
+APP_ORDER = ["afon", "concourse", "settee", "lineside", "interchange", "kerbside", "glovebox", "flurry"]
 
 # The large card at the top of the home page is a carousel of every app that's in TestFlight or on
 # the App Store, in APP_ORDER, moving on every 10 seconds; each visit starts on the next one. FEATURED is the one shown first (and to anyone
@@ -109,6 +110,7 @@ APP_BLURBS = {
     "interchange": "London's Tube, trains and buses, live, with step-free first. Concourse's companion for London.",
     "kerbside": "Bus times with where your bus really is. Starting in Swindon, Wiltshire and Gloucestershire, then the rest of England.",
     "glovebox": "MOT, tax and recalls for your vehicles, with reminders before anything runs out.",
+    "flurry": "Where it's snowing in the UK right now, and the Met Office's chance of snow where you are.",
 }
 
 
@@ -195,6 +197,18 @@ FAQS = {
         ('Is Glovebox a substitute for checking on GOV.UK?',
          "No. It shows the official records, but they can be delayed. If it matters, for example before you drive or buy, check GOV.UK's own MOT and vehicle tax services."),
     ],
+    'flurry': [
+        ("Where does Flurry's information come from?",
+         "Snow seen at weather stations comes from the Met Office's land observations and at airports from their own weather reports (through the US National Weather Service's Aviation Weather Center). The chance of snow is the Met Office's own forecast, and warnings are Met Office Weather Warnings, shown exactly as issued. People's reports come from Flurry and from public #uksnow posts on Bluesky and Mastodon. Each is labelled with where it came from. Contains Met Office data © Crown copyright, licensed under <a href='https://creativecommons.org/licenses/by-sa/4.0/'>CC BY-SA 4.0</a>."),
+        ('Does Flurry guess where it\'s snowing?',
+         "No. Everything on the map is somebody's report: a weather station, an airport, or a person. The chance of snow is the Met Office's forecast, not Flurry's, and it's always labelled as a forecast."),
+        ('Why do reports disappear after a few hours?',
+         "A report is a snapshot: snow at 8am may have stopped by lunchtime. People's reports stay on the map for three hours, fading as they get older, then move to Earlier Today until the day is out. Anyone can say it's stopped with Not Snowing."),
+        ('What does Flurry send when I report snow?',
+         "Only the first part of your postcode (such as SN25) and how heavy the snow is. If you use your location to find it, Flurry works out the postcode area on your iPhone; your location is never sent."),
+        ('Is Flurry an official warning service?',
+         "No. Its warnings are the Met Office's, checked every two minutes, but there can be a delay. Always check the Met Office for the latest warnings, and follow official advice before you travel."),
+    ],
 }
 
 
@@ -252,6 +266,7 @@ PRICES = {
     "kerbside": None,
     "interchange": None,
     "glovebox": ("Free", "For two vehicles"),
+    "flurry": None,
 }
 
 
@@ -922,6 +937,42 @@ page("glovebox/index.html", "Glovebox — MOT, tax and recalls for your vehicles
      glovebox_body, "Contains public sector information from the DVSA and DVLA, licensed under the Open Government Licence v3.0. Fuel prices from the UK Government's Fuel Finder scheme. Glovebox is not affiliated with the DVSA, the DVLA or Fuel Finder. ",
      app="glovebox")
 
+# ---------------------------------------------------------------- Flurry (in development)
+flurry_body = app_page(
+    "flurry", "Flurry",
+    "Is it snowing? See for yourself.",
+    "Where it's snowing, from people who can see it.",
+    "Flurry puts the UK's snow on one map: weather stations and airports reporting snow right now, people reporting it from where they are, and the Met Office's own warnings and chance of snow. Every report says where it came from, and nothing is guessed.",
+    [
+        ("map", "Snow on the map", "Weather stations and airports reporting snow in the last two hours, from their own reports, with people's reports beside them."),
+        ("snow", "Snowing here?", "Two taps to say it's snowing where you are and how heavy, or that it's stopped. Only the first part of your postcode is sent."),
+        ("forecast", "Chance of snow", "The Met Office's chance of snow for your postcode area, hour by hour for the next three days, with heavy snow shown separately."),
+        ("warning", "Snow and ice warnings", "Met Office warnings on the map and for your area, exactly as issued, checked every two minutes."),
+        ("near", "Your area", "Choose your postcode area once and see its warnings and chance of snow first. Worked out on your iPhone, never sent."),
+        ("live", "#uksnow", "Public #uksnow posts from Bluesky and Mastodon, placed by their postcode area, like the original snow map."),
+        ("earlier", "Reports fade", "A report is a snapshot, so people's reports fade over three hours, then move to Earlier Today."),
+        ("chart", "Hour by hour", "A chart of each hour's chance of snow, so you can see when it's most likely."),
+        ("tablet", "Made for iPad", "The map and the reports side by side."),
+        ("honest", "Never guessed", "Flurry only shows what someone has reported or the Met Office has forecast, each labelled with where it came from."),
+    ],
+    "Flurry has no account, no ads and no tracking. Your location and your area stay on your iPhone or iPad. When you report snow, only the first part of your postcode and how heavy it is are sent.",
+    "<strong>Coming soon.</strong> Flurry is being tested now, ready for the snow. "
+    "Email <a href=\"mailto:support@southby.app?subject=Flurry\">support@southby.app</a> if you'd like to hear when it's ready to try. "
+    "Flurry is an independent app and isn't affiliated with the Met Office.",
+    extra=roadmap_html(
+        ["Snow seen at weather stations and airports", "Snowing here? and Not snowing", "#uksnow posts on the map",
+         "Met Office chance of snow, hour by hour", "Met Office snow and ice warnings", "Your area", "iPad"],
+        ["Gritting near you: your council's own gritting page", "A nudge to report when snow is forecast near you",
+         "Home Screen widget", "Report snow with Siri"],
+        ["Rain or snow on the radar", "Apple Watch"],
+        now_title="1.0 · at launch",
+        lead="Flurry 1.0 is ready for the first snow. Here's where it goes next."),
+)
+page("flurry/index.html", "Flurry — Is it snowing? See for yourself",
+     "Flurry: where it's snowing in the UK right now, from weather stations, airports and people, with the Met Office's warnings and chance of snow. Coming soon from southby.app.",
+     flurry_body, "Contains Met Office data © Crown copyright, licensed under CC BY-SA 4.0. Met Office Weather Warnings © Crown copyright. Airport reports from the NOAA Aviation Weather Center. Contains OS data © Crown copyright and database right; Royal Mail data © Royal Mail copyright and database right; National Statistics data © Crown copyright and database right. Flurry is not affiliated with the Met Office. ",
+     app="flurry")
+
 # ---------------------------------------------------------------- About
 about_body = """  <main class="wrap">
     <article class="prose">
@@ -969,7 +1020,7 @@ page("about/index.html", "About — southby.app",
 support_body = f"""  <main class="wrap">
     <article class="prose">
       <h1>Support</h1>
-      <p class="updated">Here to help with Afon, Concourse, Settee, Lineside and Glovebox.</p>
+      <p class="updated">Here to help with Afon, Concourse, Settee, Lineside, Glovebox and Flurry.</p>
 
       <div class="callout">
         <p><strong>Email:</strong> <a href="mailto:support@southby.app">support@southby.app</a><br>
@@ -991,6 +1042,9 @@ support_body = f"""  <main class="wrap">
       <h2>Glovebox</h2>
 {faq_lines("glovebox")}
 
+      <h2>Flurry</h2>
+{faq_lines("flurry")}
+
       <h2>All apps</h2>
 {qa("Do I need an account?", "No. None of my apps have accounts. Your settings and saved items are stored on your device.")}
 {qa("How do I request a refund?", 'App Store purchases are handled by Apple. Request a refund at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.')}
@@ -1000,16 +1054,16 @@ support_body = f"""  <main class="wrap">
     </article>
   </main>"""
 page("support/index.html", "Support — southby.app",
-     "Get help with Afon, Concourse, Settee, Lineside and Glovebox.", support_body)
+     "Get help with Afon, Concourse, Settee, Lineside, Glovebox and Flurry.", support_body)
 
 # ---------------------------------------------------------------- Privacy
 privacy_body = """  <main class="wrap">
     <article class="prose">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 2 December 2026</p>
+      <p class="updated">Last updated: 7 December 2026</p>
 
       <div class="callout">
-        <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your devices: your location on the device itself, and saved items and settings there and in your own iCloud account if you use iCloud, where I can't see them. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, and Lineside's spot alerts and Follow Live): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
+        <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your devices: your location on the device itself, and saved items and settings there and in your own iCloud account if you use iCloud, where I can't see them. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, and Lineside's spot alerts and Follow Live): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Flurry sends my server the first part of a postcode (such as SN25): with how heavy the snow is when you report it, or to get the chance of snow there. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
       </div>
 
       <h2>Who I am</h2>
@@ -1023,6 +1077,7 @@ privacy_body = """  <main class="wrap">
         <li>Settee for iPhone and iPad</li>
         <li>Lineside for iPhone and iPad</li>
         <li>Glovebox for iPhone and iPad</li>
+        <li>Flurry for iPhone and iPad</li>
         <li>Any other app published by southby.app that links to this policy</li>
         <li>This website, southby.app</li>
       </ul>
@@ -1061,6 +1116,12 @@ privacy_body = """  <main class="wrap">
       <p>Your vehicles, their names and your own dates are kept on your device and synced through your own iCloud to your other devices; your reminder settings sync the same way. MOT and tax reminders are worked out and scheduled on your device, with no server involved. Adding a date to Calendar uses Apple's own screen, so Glovebox never has access to your calendars. A shared MOT history PDF is made on your device and goes only where you send it.</p>
       <p>Glovebox+ is a subscription handled by Apple through the App Store. Glovebox checks it on your device; nothing about your subscription is sent to me.</p>
 
+      <h2>Flurry</h2>
+      <p>Flurry gets snow reports, warnings and forecasts from a small server I run (api.southby.app), which collects them from the Met Office, airports' weather reports and public #uksnow posts on Bluesky and Mastodon. Showing the map sends nothing about you.</p>
+      <p><strong>Reporting snow.</strong> When you say it's snowing, or that it's stopped, Flurry sends my server only the first part of your postcode (a postcode district, such as SN25) and how heavy the snow is, from 0 to 10. If you use your location to find your postcode district, Flurry works it out on your device from a list of every district's centre that it downloads; your location is never sent. Reports are shown to everyone on the map for three hours and kept for a day, then deleted. They aren't linked to you or your device. To stop the same person reporting over and over, my server remembers the address a report came from for 15 minutes, in memory only, then forgets it.</p>
+      <p><strong>Your area.</strong> If you choose a postcode district to keep an eye on, it's stored on your device. To show its chance of snow, Flurry asks my server for that district's forecast, sending only the district. Whether a Met Office warning covers it is worked out on your device.</p>
+      <p>Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
+
       <h2>Settee</h2>
       <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. When you tap Wake, it sends a standard Wake-on-LAN message across your home network to switch Kodi on; that message never leaves your network. The address of your Kodi (including its network hardware address, which Settee learns from Kodi so it can wake it), and any username and password you enter for it, are stored on your device and synced through your own iCloud to your other devices, with the password kept in iCloud Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
       <p>Settee+ and its free trial are one-off purchases handled by Apple through the App Store. Settee checks them on your device; nothing about your purchase is sent to me.</p>
@@ -1092,7 +1153,7 @@ privacy_body = """  <main class="wrap">
     </article>
   </main>"""
 page("privacy/index.html", "Privacy Policy — southby.app",
-     "How southby.app's apps, Afon, Concourse, Settee, Lineside and Glovebox, handle your personal data.", privacy_body)
+     "How southby.app's apps, Afon, Concourse, Settee, Lineside, Glovebox and Flurry, handle your personal data.", privacy_body)
 
 # ---------------------------------------------------------------- Concourse: a shared train
 # "Share So Others Can Follow" links (https://southby.app/concourse/follow/?d=…&f=…) open Concourse where
