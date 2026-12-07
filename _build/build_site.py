@@ -863,9 +863,10 @@ kerbside_body = app_page(
         ("bus", "Where your bus really is", "Its last reported position on the map, how many stops away it is, and how late or early it was at the last stop. Never a guessed countdown."),
         ("track", "Track this bus", "Your bus on the Lock Screen and in the Dynamic Island, with an alert a few stops before yours."),
         ("warning", "Disruptions", "Diversions and closed stops, as councils and bus companies publish them."),
+        ("bell", "Disruption alerts", "A notification when a disruption starts at one of your saved stops, or on a line that calls there."),
         ("favourites", "Favourite stops", "Star the stops you use and see their next buses as soon as you open the app."),
         ("route", "Every line", "Each line's buses running now, and its stops in each direction."),
-        ("map", "Live map", "Every bus reporting around you, with stops when you zoom in. Buses silent for 15 minutes are left off."),
+        ("map", "Live map", "Every bus reporting around you, local buses in copper and coaches in plum, each with an arrow the way it's heading, and stops when you zoom in. Buses silent for 15 minutes are left off."),
         ("search", "Search", "Find a stop by its name or street, or a line by its number."),
         ("widget", "Saved Stops widget", "Your stops' next buses on the Home Screen."),
         ("tablet", "Made for iPad", "Your stops and lines beside the board you're looking at."),
@@ -876,7 +877,8 @@ kerbside_body = app_page(
     extra=roadmap_html(
         ["Stops near you, with the next three hours", "Where each bus is, in stops away", "Favourite stops",
          "Every line, with its buses now", "Live map", "Search", "How late a bus is, measured at the stop it last passed",
-         "Track this bus on your Lock Screen", "Disruptions and closed stops", "Saved Stops widget", "iPad",
+         "Track this bus on your Lock Screen", "Disruptions and closed stops", "Disruption alerts for your stops",
+         "Saved Stops widget", "iPad",
          "Swindon, Wiltshire and Gloucestershire"],
         ["The rest of England", "London times from TfL"],
         ["Apple Watch"],
@@ -1102,6 +1104,7 @@ privacy_body = """  <main class="wrap">
         <li>Lineside for iPhone and iPad</li>
         <li>Glovebox for iPhone and iPad</li>
         <li>Flurry for iPhone and iPad</li>
+        <li>Kerbside for iPhone and iPad</li>
         <li>Any other app published by southby.app that links to this policy</li>
         <li>This website, southby.app</li>
       </ul>
@@ -1147,6 +1150,12 @@ privacy_body = """  <main class="wrap">
       <p><strong>Snow alerts.</strong> If you turn these on, Flurry sends my server your postcode district, which alerts you've chosen (warnings, a chance-of-snow level, snow nearby) and an Apple push code (a "device token"), so a notification can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. My server keeps these only to send the alerts, with a note of which alerts it has sent so none repeats, kept for three days. They're deleted as soon as you turn alerts off, and automatically if Flurry hasn't been in touch for 60 days. My lawful basis is your consent, which you can withdraw at any time in Flurry or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
       <p>Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
 
+      <h2>Kerbside</h2>
+      <p>Kerbside gets bus timetables, live bus positions and disruptions from a small server I run (api.southby.app), which collects them from the Department for Transport's Bus Open Data Service. To show buses, stops and lines, Kerbside sends my server the area of the map you're looking at, a stop or line code, or what you've typed into search. "Near You" is worked out on your device and sent only as an area of the map around you, never your location itself. Your saved stops are stored on your device and synced through your own iCloud.</p>
+      <p><strong>Tracking a bus.</strong> If you choose "Track This Bus", Kerbside shows the bus on your Lock Screen and in the Dynamic Island (a Live Activity). To keep it up to date, Kerbside sends my server the journey's timetable code and date, the code of your stop, how many stops' warning you want and an Apple push code for that one Live Activity, so updates can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. I keep these only while the bus is being tracked: they're deleted when it passes your stop, when you stop tracking, or after 3 hours at most. Apple delivers the updates under its own privacy policy.</p>
+      <p><strong>Disruption alerts.</strong> If you turn these on, Kerbside sends my server the codes of your saved stops, whether you want alerts about the stop itself only, and an Apple push code (a "device token"), so a notification can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. My server keeps these only to send the alerts, with a note of which disruptions it has already seen at those stops so none repeats. They're deleted as soon as you turn alerts off, and automatically if Kerbside hasn't been in touch for 60 days. My lawful basis is your consent, which you can withdraw at any time in Kerbside or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
+      <p>Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
+
       <h2>Settee</h2>
       <p>Settee communicates only with Kodi on your own local network. It needs iOS's Local Network permission to find and control Kodi, and it doesn't contact any other device or service. When you tap Wake, it sends a standard Wake-on-LAN message across your home network to switch Kodi on; that message never leaves your network. The address of your Kodi (including its network hardware address, which Settee learns from Kodi so it can wake it), and any username and password you enter for it, are stored on your device and synced through your own iCloud to your other devices, with the password kept in iCloud Keychain. Nothing about your library, what you watch or your network is sent to me.</p>
       <p>Settee+ and its free trial are one-off purchases handled by Apple through the App Store. Settee checks them on your device; nothing about your purchase is sent to me.</p>
@@ -1178,7 +1187,7 @@ privacy_body = """  <main class="wrap">
     </article>
   </main>"""
 page("privacy/index.html", "Privacy Policy — southby.app",
-     "How southby.app's apps, Afon, Concourse, Settee, Lineside, Glovebox and Flurry, handle your personal data.", privacy_body)
+     "How southby.app's apps, Afon, Concourse, Settee, Lineside, Glovebox, Flurry and Kerbside, handle your personal data.", privacy_body)
 
 # ---------------------------------------------------------------- Concourse: a shared train
 # "Share So Others Can Follow" links (https://southby.app/concourse/follow/?d=…&f=…) open Concourse where
