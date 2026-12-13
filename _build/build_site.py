@@ -702,7 +702,7 @@ concourse_body = app_page(
         ("board", "Live departures and arrivals", "Real-time boards for every National Rail station, with platforms and expected times."),
         ("near", "Your nearest station, live", "Open the app and the next trains from the station nearest you are already there."),
         ("destination", "Where are you going?", "Pick a destination and see only the trains that get you there."),
-        ("route", "Plan a journey", "Any station to any station: now, leaving at or arriving by a time, up to two weeks ahead, direct or with one change, allowing each station's official time to change trains. See who runs each train, leave out any operator you'd rather avoid, and follow the whole journey with one tap."),
+        ("route", "Plan a journey", "Any station to any station: now, leaving at or arriving by a time, up to two weeks ahead, direct or with one change, allowing each station's official time to change trains. See who runs each train and what kind of train it is (and on the day, how many coaches), leave out any operator you'd rather avoid, and follow the whole journey with one tap."),
         ("saved", "Stations and journeys", "Save your stations and regular journeys, so the trains you care about come first."),
         ("stops", "Every stop, explained", "Live times, platforms, where the train is now, whether it's catching up, and where it divides."),
         ("info", "Station information", "Facilities, step-free access and help points for every station, one tap away."),
