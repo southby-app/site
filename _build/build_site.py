@@ -733,7 +733,7 @@ concourse_body = app_page(
          "Track your train on the Lock Screen", "A Delay Repay hint when your train is late enough to claim",
          "Plan a journey: now, leave at or arrive by, with one change, up to two weeks ahead", "Avoid an operator when planning", "Follow a whole journey", "Follow a train today or in the next two weeks", "Followed trains on your Lock Screen", "Meet someone off a train", "Share your train with family",
          "Severe disruption in red, from National Rail's own severity", "Works without signal", "Siri and Shortcuts", "iPad",
-         ("Where is my train: your train on the map, moving as the signalling system reports it", "Concourse+"), ("Help claiming Delay Repay", "Concourse+"), ("Follow several trains at once", "Concourse+"),
+         ("Where is my train: your train on the map from the moment you open it, placed by the signalling system and moving smoothly between its reports", "Concourse+"), ("Help claiming Delay Repay", "Concourse+"), ("Follow several trains at once", "Concourse+"),
          ("Save as many journeys as you like", "Concourse+")],
         ["Home Screen widgets", "Each operator's service status at a glance",
          "Step-free and accessibility details for each train: wheelchair spaces, accessible toilet, bike spaces",
