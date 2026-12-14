@@ -723,13 +723,13 @@ concourse_body = app_page(
     "Always check station information before you travel.",
     extra=steps_html([
         ("Pick your stations", "Nearby stations appear automatically, worked out on your iPhone or iPad. Save the ones you use and your regular journeys."),
-        ("Live from the rail network", "Times, platforms and disruption come from National Rail's live data, refreshed every 30 seconds or so."),
+        ("Live from the rail network", "Times, platforms and disruption come from National Rail's live data. A train you track or follow updates within seconds of a change: a new platform, a delay, a cancellation."),
         ("Tap any train for the full story", "Every stop, live expected times, how many coaches, and the reason for any delay or cancellation."),
     ]) + audience_html("Made for anyone who takes the train.", [
         "Daily commuters", "Weekly office-goers", "Day-trippers", "Students heading home",
         "People meeting someone off a train", "Anyone tired of cluttered rail apps"]) + roadmap_html(
         ["Live departures and arrivals", "Your nearest station, live", "Where are you going?", "Saved stations and two saved journeys",
-         "Every stop, with dividing trains", "Platforms marked Expected until they're confirmed", "Where a delay happened, and trains due at your platform first", "Station information", "Earlier trains", "Search",
+         "Every stop, with dividing trains", "Platforms marked Expected until they're confirmed", "Where a delay happened, and trains due at your platform first", "Where your train is between stops: the junctions and stations it has passed", "Station information", "Earlier trains", "Search",
          "Track your train on the Lock Screen", "A Delay Repay hint when your train is late enough to claim",
          "Plan a journey: now, leave at or arrive by, with one change, up to two weeks ahead", "Avoid an operator when planning", "Follow a whole journey", "Follow a train today or in the next two weeks", "Followed trains on your Lock Screen", "Meet someone off a train", "Share your train with family",
          "Severe disruption in red, from National Rail's own severity", "Works without signal", "Siri and Shortcuts", "iPad",
