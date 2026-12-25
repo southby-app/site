@@ -178,6 +178,8 @@ FAQS = {
          "It isn't published in Network Rail's open data. The timetable says a train is loco-hauled, but not which locomotive, or whether it's steam or diesel. Lineside won't guess."),
         ("Why isn't a train I know about showing?",
          "Check the train types you've chosen: test trains and freight specials are off to start with. Some specials are only planned a day or two ahead, and a few are never published in open data."),
+        ("Is the live map showing where trains really are?",
+         "It shows where Network Rail last reported each train, from its signalling and train movements. Between reports the train moves on at its timetable's pace: it's drawn softer and marked as estimated, and it's never shown past the next place it hasn't been reported at. The times and places in words are always real reports. On quiet lines, reports can be a long way apart."),
         ('How does Lineside know which station is nearest me?',
          "Your iPhone or iPad works it out from each train's route. Your location is never sent to me. You can say no to location and still see every train."),
         ('Where can I watch from?',
@@ -823,7 +825,8 @@ lineside_body = app_page(
         ("coming", "Coming up", "Everything planned for the next seven days, day by day."),
         ("search", "Search", "Find a train by headcode, place or operator."),
         ("late", "Late-notice trains", "Specials planned at short notice appear as soon as Network Rail publishes them."),
-        ("route", "Map of the route", "Each train's route drawn along the real tracks, with a pin where it was last reported."),
+        ("route", "Live map", "Every railtour, light engine, test train and freight special running now, on one map, coloured by type. Tap one to see when it's due at your spot."),
+        ("live", "Watch it move", "Each train moves along its route on the real tracks. Between reports its place is estimated, and it's never shown past somewhere it hasn't been reported."),
         ("honest", "Honest times", "Times exactly as planned and reported, never guessed. If something isn't in the data, Lineside says so."),
         ("tablet", "Made for iPad", "Your trains on one side and the one you tap on the other: its times, route and Follow Live."),
     ],
@@ -838,10 +841,9 @@ lineside_body = app_page(
         "Railway photographers", "Railtour passengers", "Families waving someone off", "Enthusiasts and spotters",
         "Heritage railway fans", "Anyone who heard a loco go past and wondered what it was"]) + roadmap_html(
         ["Today's specials, live", "Five train types to choose from", "Nearest station on each route", "Spots, with alerts",
-         "Light at your spot, with the weather", "Follow a train live on your Lock Screen", "Route maps along the real tracks",
+         "Light at your spot, with the weather", "Follow a train live on your Lock Screen", "A live map of every special", "Trains moving along their real route",
          "Coming up: the next seven days", "Search", "Late-notice trains", "iPad"],
-        ["Map of specials on the move, from real reported positions only",
-         "Passing times at spots between stations, from the live staff boards",
+        ["Passing times at spots between stations, from the live staff boards",
          "Follow Live updates straight from the signalling system, often a little sooner"],
         ["A log of what you've seen", "Home Screen widgets", "Apple Watch",
          "Locomotive details, if they're ever published as open data"],
@@ -1133,7 +1135,7 @@ privacy_body = """  <main class="wrap">
       <p>Concourse+ is a subscription handled by Apple through the App Store. Concourse checks it on your device; nothing about your subscription is sent to me.</p>
 
       <h2>Lineside</h2>
-      <p>Lineside gets railtours and other specials from a small server I run (api.southby.app), which reads Network Rail's open timetable and live running data. Your device asks it for the trains of the types you've chosen on a given day, the trains past the stations you've saved as spots, and anything you search for. These requests contain only those choices, station codes and search words, never your location or any identifier from Lineside. Working out which station on each route is nearest you happens on your device. If Freight is switched on in Settings, Today also sends the codes of the stations within your chosen "near you" distance, so it can show freight trains near you. That list narrows down roughly where you are, though not your exact position; turn Freight off if you'd rather it wasn't sent. Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
+      <p>Lineside gets railtours and other specials from a small server I run (api.southby.app), which reads Network Rail's open timetable and live running data. Your device asks it for the trains of the types you've chosen on a given day, the trains past the stations you've saved as spots, where a train you've opened is, and anything you search for. These requests contain only those choices, station codes and search words, never your location or any identifier from Lineside. The live map also sends the part of the country it's showing, rounded out to whole degrees of latitude and longitude (each about 65 to 110 km). It opens round you if you've allowed location, so that can suggest broadly which part of the country you're in, but never your position. Working out which station on each route is nearest you happens on your device. If Freight is switched on in Settings, Today also sends the codes of the stations within your chosen "near you" distance, so it can show freight trains near you. That list narrows down roughly where you are, though not your exact position; turn Freight off if you'd rather it wasn't sent. Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
       <p><strong>Weather.</strong> Lineside shows Apple Weather's forecast for a station at the time a train is due. To get it, your device sends Apple the position of that station (never your own position) through Apple's WeatherKit service, which handles it under Apple's own privacy policy. Nothing about this comes to me.</p>
       <p><strong>Spot alerts.</strong> If you turn these on, Lineside sends my server your spots' station codes, the train types you've chosen, how much warning you want and an Apple push code (a "device token"), so a notification can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. I keep these only to send the alerts; they're deleted as soon as you turn alerts off, and automatically if Lineside hasn't been in touch for 60 days. My lawful basis is your consent, which you can withdraw at any time in Lineside or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
       <p><strong>Follow Live.</strong> If you follow a train on your Lock Screen, Lineside sends my server the train, the station code of the spot it's coming past and an Apple push code for that one Live Activity, so its updates can reach your device. Your location is never sent, and the push code doesn't identify you. It's deleted when the train has passed your spot, is cancelled or stops short, when you end the Live Activity, and in any case after 8 hours. My lawful basis is your consent: following is something you start, and you can stop it at any time.</p>
