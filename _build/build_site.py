@@ -825,7 +825,7 @@ lineside_body = app_page(
         ("coming", "Coming up", "Everything planned for the next seven days, day by day."),
         ("search", "Search", "Find a train by headcode, place or operator."),
         ("late", "Late-notice trains", "Specials planned at short notice appear as soon as Network Rail publishes them."),
-        ("route", "Live map", "Every railtour, light engine, test train and freight special running now, on one map, coloured by type. Tap one to see when it's due at your spot."),
+        ("route", "Live map", "Every railtour, light engine, test train and freight special running now, on one map, coloured by type, and everyday freight too if you choose it. Tap one to see when it's due at your spot."),
         ("live", "Watch it move", "Each train moves along its route on the real tracks. Between reports its place is estimated, and it's never shown past somewhere it hasn't been reported."),
         ("honest", "Honest times", "Times exactly as planned and reported, never guessed. If something isn't in the data, Lineside says so."),
         ("tablet", "Made for iPad", "Your trains on one side and the one you tap on the other: its times, route and Follow Live."),
@@ -841,7 +841,7 @@ lineside_body = app_page(
         "Railway photographers", "Railtour passengers", "Families waving someone off", "Enthusiasts and spotters",
         "Heritage railway fans", "Anyone who heard a loco go past and wondered what it was"]) + roadmap_html(
         ["Today's specials, live", "Five train types to choose from", "Nearest station on each route", "Spots, with alerts",
-         "Light at your spot, with the weather", "Follow a train live on your Lock Screen", "A live map of every special", "Trains moving along their real route",
+         "Light at your spot, with the weather", "Follow a train live on your Lock Screen", "A live map of every special, and everyday freight", "Trains moving along their real route",
          "Coming up: the next seven days", "Search", "Late-notice trains", "iPad"],
         ["Passing times at spots between stations, from the live staff boards",
          "Follow Live updates straight from the signalling system, often a little sooner"],
