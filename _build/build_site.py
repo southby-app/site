@@ -705,6 +705,7 @@ concourse_body = app_page(
         ("near", "Your nearest station, live", "Open the app and the next trains from the station nearest you are already there."),
         ("destination", "Where are you going?", "Pick a destination and see only the trains that get you there."),
         ("route", "Plan a journey", "Any station to any station: now, leaving at or arriving by a time, up to two weeks ahead, direct or with one change, allowing each station's official time to change trains. See who runs each train and what kind of train it is (and on the day, how many coaches), leave out any operator you'd rather avoid, and follow the whole journey with one tap."),
+        ("near", "Live Tube Map", "London's trains on the move along their real routes: Tube, DLR, Overground, Elizabeth line and trams. Tap one to see where it's going and when it reaches the next station. Between stations, its place is estimated from TfL's own times."),
         ("saved", "Stations and journeys", "Save your stations and regular journeys, so the trains you care about come first."),
         ("stops", "Every stop, explained", "Live times, platforms, where the train is now, whether it's catching up, and where it divides."),
         ("info", "Station information", "Facilities, step-free access and help points for every station, one tap away."),
@@ -721,7 +722,7 @@ concourse_body = app_page(
         ("tablet", "Made for iPad", "Your journeys and stations beside the board you're looking at."),
     ],
     "Concourse has no account, no ads and no tracking. Your location stays on your device, and your saved stations and journeys sync only through your own iCloud.",
-    "Concourse is an independent app and isn't affiliated with National Rail or any train operator. "
+    "Concourse is an independent app and isn't affiliated with National Rail, Transport for London or any train operator. "
     "Always check station information before you travel.",
     extra=steps_html([
         ("Pick your stations", "Nearby stations appear automatically, worked out on your iPhone or iPad. Save the ones you use and your regular journeys."),
@@ -731,7 +732,7 @@ concourse_body = app_page(
         "Daily commuters", "Weekly office-goers", "Day-trippers", "Students heading home",
         "People meeting someone off a train", "Anyone tired of cluttered rail apps"]) + roadmap_html(
         ["Live departures and arrivals", "Your nearest station, live", "Where are you going?", "Saved stations and two saved journeys",
-         "Every stop, with dividing trains", "Platforms marked Expected until they're confirmed", "Sleeper trains marked: the Night Riviera and the Caledonian Sleeper", "Where a delay happened, and trains due at your platform first", "Where your train is between stops: the junctions and stations it has passed", "Station information", "Earlier trains", "Search",
+         "Every stop, with dividing trains", "Platforms marked Expected until they're confirmed", "Sleeper trains marked: the Night Riviera and the Caledonian Sleeper", "Where a delay happened, and trains due at your platform first", "Where your train is between stops: the junctions and stations it has passed", "Station information", "Earlier trains", "Search", "Live Tube Map: London's trains on the move",
          "Track your train on the Lock Screen", "A Delay Repay hint when your train is late enough to claim",
          "Plan a journey: now, leave at or arrive by, with one change, up to two weeks ahead", "Avoid an operator when planning", "Follow a whole journey", "Follow a train today or in the next two weeks", "Followed trains on your Lock Screen", "Meet someone off a train", "Share your train with family",
          "Severe disruption in red, from National Rail's own severity", "Works without signal", "Siri and Shortcuts", "iPad",
@@ -749,7 +750,7 @@ concourse_body = app_page(
 )
 page("concourse/index.html", "Concourse — Live UK train times",
      "Concourse shows live UK train times for every National Rail station, beautifully simple. For iPhone and iPad.",
-     concourse_body, "Concourse is not affiliated with National Rail or any train operator. ", app="concourse")
+     concourse_body, "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. Track © OpenStreetMap contributors. Concourse is not affiliated with National Rail, Transport for London or any train operator. ", app="concourse")
 
 # ---------------------------------------------------------------- Settee (agreed release 1)
 settee_body = app_page(
@@ -906,6 +907,7 @@ interchange_body = app_page(
         ("warning", "Lifts out", "Every lift out of service across the network, in TfL's own words."),
         ("bus", "Buses instead", "When a lift is out, the bus stops near the station and their next buses, as a step-free way on."),
         ("live", "Every line", "Each line's status in TfL's own words, with planned closures and strikes coming up, and its stops, with lifts that are out marked."),
+        ("route", "Live Tube Map", "Every train on the move along the lines' real routes: Tube, DLR, Overground, Elizabeth line and trams. Tap one to see where it's going and when it reaches the next station. Between stations, its place is estimated from TfL's own times."),
         ("stop", "London buses", "Every bus stop, with its next buses, and where each bus goes next."),
         ("bell", "Alerts", "When one of your lines starts or stops having problems, and when a lift at one of your saved stations goes out or comes back."),
         ("search", "Search", "Find a station, a line, a bus stop, or a place and the stations nearest it."),
@@ -926,7 +928,7 @@ interchange_body = app_page(
 )
 page("interchange/index.html", "Interchange — London, live, with step-free first",
      "Interchange: London's Tube, trains and buses, live, with step-free information first. Coming soon from southby.app.",
-     interchange_body, "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. Interchange is not affiliated with Transport for London. ",
+     interchange_body, "Powered by TfL Open Data. Contains OS data © Crown copyright and database rights. Track © OpenStreetMap contributors. Interchange is not affiliated with Transport for London. ",
      app="interchange")
 
 # ---------------------------------------------------------------- Glovebox (in development)
@@ -1089,7 +1091,7 @@ page("support/index.html", "Support — southby.app",
 privacy_body = """  <main class="wrap">
     <article class="prose">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 7 December 2026</p>
+      <p class="updated">Last updated: 26 December 2026</p>
 
       <div class="callout">
         <p><strong>In short:</strong> My apps don't have accounts, adverts, analytics or tracking. I don't collect, sell or share your personal data. Anything an app needs, such as your location, saved places or Kodi address, stays on your devices: your location on the device itself, and saved items and settings there and in your own iCloud account if you use iCloud, where I can't see them. The exceptions are notifications you choose to turn on (Afon's flood warnings, Concourse's tracked and followed trains, Lineside's spot alerts and Follow Live, and Flurry's snow alerts): these need an Apple push code and what the notification is about, never your location. If you follow a train in Concourse you can add a first name for its notifications; it's deleted soon after the train arrives. Glovebox sends my server the registration of a vehicle you add or look up, and nothing else. Flurry sends my server the first part of a postcode (such as SN25): with how heavy the snow is when you report it, or to get the snow forecast and reports for your area; its snow alerts also need an Apple push code. Otherwise, the only personal data I receive is what you choose to send me by email.</p>
@@ -1128,7 +1130,7 @@ privacy_body = """  <main class="wrap">
       <p><strong>Flood warning notifications.</strong> If you turn these on, Afon works out on your device which flood warning areas are near your places, then sends my server those area codes and an Apple push code (a "device token") so a notification can reach your device through Apple's push service. Your location and saved places are never sent. The push code doesn't identify you, and I don't link it to anything else. I keep it only to send these notifications; if Afon hasn't been in touch for 60 days it's deleted automatically, and it's removed as soon as you turn notifications off. My lawful basis is your consent, which you can withdraw at any time in Afon or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
 
       <h2>Concourse</h2>
-      <p>To show live train times, Concourse requests information about the stations and services you look at from National Rail's data services. These requests may pass through a small server I run, which forwards them and returns the results. The request contains only the station or service you asked about (and, when you plan a journey, the two stations, the day and time you choose, and any train companies you've chosen to avoid; when you open a train on the map, its timetable code and date), never your location or any identifier from Concourse. Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
+      <p>To show live train times, Concourse requests information about the stations and services you look at from National Rail's data services. These requests may pass through a small server I run, which forwards them and returns the results. The request contains only the station or service you asked about (and, when you plan a journey, the two stations, the day and time you choose, and any train companies you've chosen to avoid; when you open a train on the map, its timetable code and date), never your location or any identifier from Concourse. The Live Tube Map, in Concourse and Interchange, asks my server for every train in London at once, so it says nothing about where you are or which part of the map you're looking at. Like any web server, mine sees your device's IP address. I don't link it to you or use it for anything except keeping the service secure and working, and server logs are deleted within 14 days.</p>
       <p><strong>Tracking a train.</strong> If you choose "Track This Train", Concourse shows the train on your Lock Screen and in the Dynamic Island (a Live Activity). To keep it up to date, Concourse sends my server the train's National Rail service code, your two station codes and an Apple push code for that one Live Activity, so updates can reach your device through Apple's push service. Your location is never sent, and the push code doesn't identify you. I keep these only while the train is being tracked: they're deleted when the train arrives, if it's cancelled, when you stop tracking, or after 8 hours at most. Apple delivers the updates under its own privacy policy.</p>
       <p><strong>Following and meeting a train.</strong> If you follow a train (perhaps one someone else is catching) or meet someone off one, Concourse sends my server that train's details (the day, the two station codes, its timetabled times and, once it's running, its National Rail service code), an Apple push code (a "device token") so notifications can reach your device through Apple's push service, and, only if you type one, a first name to use in the notifications. So the train can appear on your Lock Screen by itself, Concourse also sends an Apple push code for starting a Live Activity and the words to show on it (the operator, the station names and the timetabled time), and my server starts it 30 minutes before the train leaves, or before it arrives if you're meeting it. Your location is never sent. I keep these only to send the notifications: they're deleted a couple of hours after the train arrives or is cancelled, when you stop following it, and in any case within a day of the train being due. My lawful basis is your consent, which you can withdraw at any time by stopping following the train or in iOS Settings. Apple delivers the notifications under its own privacy policy.</p>
       <p><strong>Sharing a train.</strong> "Share So Others Can Follow" creates a link containing only the train's details (the day, station codes, timetabled times and, on the day, its service code). It contains no name or location. Opening it shows a page on this website, or opens Concourse if it's installed.
