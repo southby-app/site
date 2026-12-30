@@ -976,7 +976,7 @@ flurry_body = app_page(
     [
         ("near", "Where you are, and your places", "The snow where you are at the top, as Apple's Weather app does, then up to five saved places, such as work and family: the Met Office's chance of snow, any warnings, what the nearest weather station sees now and what people nearby are reporting."),
         ("bell", "Snow alerts", "A notification when a Met Office snow or ice warning covers one of your places, when the chance of snow reaches a level you choose, or when snow is reported nearby. Choose which places."),
-        ("map", "Snow on the map", "Weather stations and airports reporting snow in the last two hours, from their own reports, with people's reports beside them."),
+        ("map", "Snow on the map", "Zoomed out, a glow wherever snow is being reported: brighter where there are more reports, heavier snow and weather stations backing it up. Zoom in to see each weather station, airport and person's report."),
         ("snow", "Snowing here?", "Two taps to say it's snowing where you are, how heavy and whether it's settling, or that it's stopped. Only the first part of your postcode is sent."),
         ("forecast", "Rain or snow?", "The Met Office's chance of rain or snow for each place, hour by hour for the next three days, with snow's share in white, so you can see whether it'll be wet or white."),
         ("warning", "Snow and ice warnings", "Met Office warnings on the map and for your area, exactly as issued, checked every two minutes."),
