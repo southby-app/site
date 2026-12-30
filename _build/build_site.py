@@ -978,7 +978,7 @@ flurry_body = app_page(
         ("bell", "Snow alerts", "A notification when a Met Office snow or ice warning covers one of your places, when the chance of snow reaches a level you choose, or when snow is reported nearby. Choose which places."),
         ("map", "Snow on the map", "Weather stations and airports reporting snow in the last two hours, from their own reports, with people's reports beside them."),
         ("snow", "Snowing here?", "Two taps to say it's snowing where you are, how heavy and whether it's settling, or that it's stopped. Only the first part of your postcode is sent."),
-        ("forecast", "Chance of snow", "The Met Office's chance of snow for your postcode area, hour by hour for the next three days, with heavy snow shown separately."),
+        ("forecast", "Rain or snow?", "The Met Office's chance of rain or snow for each place, hour by hour for the next three days, with snow's share in white, so you can see whether it'll be wet or white."),
         ("warning", "Snow and ice warnings", "Met Office warnings on the map and for your area, exactly as issued, checked every two minutes."),
         ("share", "Share with #uksnow", "After you report, a card to share: \"#uksnow SN25 6/10\", the way people have posted snow since 2009."),
         ("live", "#uksnow", "Public #uksnow posts from Bluesky and Mastodon, placed by their postcode area, like the original snow map."),
