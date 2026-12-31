@@ -88,7 +88,7 @@ RELEASES = {
     "kerbside":  {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
     "interchange": {"store": None, "store_url": None, "testflight": "1.0.2", "testflight_url": None},
     "glovebox":  {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
-    "flurry":    {"store": None, "store_url": None, "testflight": None, "testflight_url": None},
+    "flurry":    {"store": None, "store_url": None, "testflight": "1.8.0", "testflight_url": None},
 }
 
 APP_NAMES = {"afon": "Afon", "concourse": "Concourse", "settee": "Settee", "lineside": "Lineside", "kerbside": "Kerbside", "interchange": "Interchange", "glovebox": "Glovebox", "flurry": "Flurry"}
